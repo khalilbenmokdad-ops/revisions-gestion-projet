@@ -40,8 +40,8 @@ nav .badge{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;bor
 <h1>Gestion de projet</h1>
 <p>Vidéo « Piloter un projet » · QCM jour par jour</p>
 <nav role="tablist">
-<button role="tab" id="t-samedi" data-v="samedi" aria-selected="true">Samedi · 0:00 → 11:35</button>
-<button role="tab" id="t-erreurs" data-v="erreurs" aria-selected="false">Revoir mes erreurs<span class="badge" id="nb">0</span></button>
+<button role="tab" id="t-samedi" data-v="samedi" aria-selected="true">Samedi</button>
+<button role="tab" id="t-erreurs" data-v="erreurs" aria-selected="false">Mes erreurs<span class="badge" id="nb">0</span></button>
 <button role="tab" disabled title="Bientôt">Dimanche · bientôt</button>
 <button role="tab" disabled title="Bientôt">Lundi · bientôt</button>
 </nav>
@@ -81,12 +81,161 @@ main{padding:22px 0 60px}
 .empty{text-align:center;padding:40px 22px}
 .note{font-size:13px;color:var(--mut);margin-top:20px}
 .ask{margin-top:12px;display:none}
+.sub{display:flex;gap:8px;margin-bottom:16px}
+.sub button{flex:1;border:2px solid var(--ink);background:transparent;border-radius:12px;padding:10px 12px;min-height:48px;font-weight:800;font-size:16px}
+.sub button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fiche{background:#fff;color:#1a1a1a;border-radius:16px;padding:18px 18px 8px;border:1px solid var(--line);font-size:16px;line-height:1.5}
+.fiche .blk{margin:0 0 14px}.fiche .blk p{margin:0 0 6px}.fiche .blk ul{margin:0;padding-left:20px}.fiche .blk li{margin:0 0 4px}
+.fiche .x{color:#555;font-style:italic}.fiche .st{color:#A32D20;font-weight:800}
+.fiche .blk > span:first-child{width:12px!important;height:12px!important}
+.fiche .blk > span + span{font-size:17px}
 </style>
 <main class="wrap">
 <section id="v-samedi">
+<div class="sub"><button data-sub="fiche" aria-pressed="true">Fiche de révision</button><button data-sub="qcm" aria-pressed="false">QCM</button></div>
+<div id="fiche" class="fiche">
+
+<div class="blk" style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #C0392B; flex-shrink: 0"></span>
+<span style="font-weight: 800; color: #A32D20; letter-spacing: 0.4px">QUASI CERTAIN</span>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Planification (1:29)</b> : connaître à l'avance. Ressources, temps, coûts : <b>interdépendance</b>.</p>
+<p class="x">→ Si l'un change, les autres bougent : moins de temps = plus de ressources ou plus d'argent.</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> 1. Les 3 temps et le calcul du temps moyen te (4:35–5:17)</b></p>
+<ul>
+<li><b>m probable</b> : le plus fréquent si on refaisait l'activité un grand nombre de fois ; si tout se passe NORMALEMENT ; celui qu'on retiendrait s'il fallait en choisir un seul.</li>
+<li><b>a optimiste</b> : temps MINIMAL, si tout se passe AU MIEUX.</li>
+<li><b>b pessimiste</b> : temps MAXIMAL, si tout se passe AU PLUS MAL (sauf catastrophe).</li>
+</ul>
+<div style="background: #F4F4F2; border: 1px solid #D9D9D4; border-radius: 6px; padding: 5px 10px; margin: 3px 0 3px 0; font-size: 15px; font-weight: 800; text-align: center">Te = (a + 4m + b) / 6</div>
+<p>Exemples : 5 / 6 / 7 → te = 6 j · 3 / 6 / 9 → te = 6 j.</p>
+<p class="x">→ m compte 4 fois. Quand a et b sont à égale distance de m, ils s'annulent : te = m.</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> 2. Ordonnancement des tâches (6:24)</b></p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid #1a1a1a; border-radius: 6px; overflow: hidden; margin: 3px 0 4px 0; text-align: center; font-weight: 700">
+<div style="padding: 3px; border-right: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a">DDTO</div>
+<div style="padding: 3px; border-right: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; font-weight: 400">Désignation</div>
+<div style="padding: 3px; border-bottom: 1px solid #1a1a1a">DFTO</div>
+<div style="padding: 3px; border-right: 1px solid #1a1a1a">DDTA</div>
+<div style="padding: 3px; border-right: 1px solid #1a1a1a; font-weight: 400">Durée</div>
+<div style="padding: 3px">DFTA</div>
+</div>
+<ul>
+<li>DDTO / DFTO : date de début / de fin de la tâche <b>au plus tôt</b>.</li>
+<li>DDTA / DFTA : date de début / de fin de la tâche <b>au plus tard</b>.</li>
+<li>Désignation : nom de l'opération · Durée : durée moyenne (te).</li>
+</ul>
+<p><b>Date de fin au plus tôt = date de début au plus tôt + durée</b></p>
+<p class="x">→ Ligne du haut = au plus tôt (dès que les tâches d'avant sont finies), ligne du bas = au plus tard (dernier moment sans retarder le projet).</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> 3. Le réseau d'activité, chemin critique (6:45)</b></p>
+<p>Il montre le <b>chemin critique</b> (cases grises), le <b>chemin non critique</b> (cases blanches), la <b>marge libre</b> et la <b>marge totale</b>. Exemple : début 1er juin, fin au plus tard 30 juin.</p>
+<p class="x">→ Exemple de la fête : A réserver → C décorer → E fête ; B liste → D invitations → E fête.</p>
+<ul class="x">
+<li><b>Gris = chemin critique</b> (aucun retard possible) : réserver, décorer, la fête. Si la décoration prend 1 jour de plus, la fête est repoussée d'un jour.</li>
+<li><b>Blanc = chemin non critique</b> (on a un peu de temps) : la liste et les invitations peuvent attendre quelques jours, la fête reste à la même date.</li>
+<li><b>Marge totale</b> = retard possible sans décaler la fin du projet. La liste a 4 jours de marge totale : même avec 4 jours de retard, la fête a lieu le bon jour.</li>
+<li><b>Marge libre</b> = retard possible sans décaler la tâche suivante. La liste a 0 jour de marge libre : 1 jour de retard et les invitations partent 1 jour plus tard, même si la fête ne bouge pas.</li>
+</ul>
+</div>
+
+<div class="blk">
+<p><b>4. Exercice Gantt (10:00–11:21)</b></p>
+<p>Réseau A (10 j), B (5), C (10), D (5), E (10), F (5), G (5). Dessiner le Gantt activités <b>au plus tôt</b> puis <b>au plus tard</b>, puis y ajouter les <b>ressources nécessaires</b> (1 pictogramme = 1 ressource à 100 %).</p>
+<ul class="x">
+<li><b>Au plus tôt</b> = chaque tâche dès que possible (on place depuis le début) → la date de fin la plus rapide.</li>
+<li><b>Au plus tard</b> = chaque tâche au dernier moment sans retarder la fin (on place depuis la fin).</li>
+<li>Même place dans les deux = chemin critique ; une tâche qui bouge a de la marge. Ex. fête : la liste peut commencer entre le jour 1 et le jour 5, réserver la salle reste au jour 1.</li>
+</ul>
+</div>
+
+<div class="blk" style="display: flex; align-items: center; gap: 7px; margin: 3px 0 5px 0">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #E67E22; flex-shrink: 0"></span>
+<span style="font-weight: 800; color: #A8530A; letter-spacing: 0.4px">TRÈS PROBABLE</span>
+</div>
+
+<div class="blk" style="break-inside: auto">
+<p style="break-after: avoid"><b><span class="st">★</span> Retard dans un projet (2:27–3:01)</b></p>
+<ul>
+<li><b>En C (fin) = mauvais</b> : plus possible d'agir, sinon de manière irréfléchie ; difficile de réunir à temps des ressources. ⇒ <b>CONSTATATION</b></li>
+<li><b>En B = bien</b> : comprendre la cause, décider d'un remède, informer le groupe et la direction ou le mandant, trouver des ressources, modifier sans tarder le planning. ⇒ <b>DÉCISION ET ACTION</b></li>
+<li><b>En A (début) = pro</b> : comprendre la cause, rechercher les moyens d'y remédier, informer, réunir les ressources, organiser la façon de procéder. ⇒ <b>ANALYSE ET CHOIX des options</b></li>
+</ul>
+<p class="x">→ Plus on détecte le retard tôt, plus on a de choix.</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Événements ou jalons (4:05)</b> : étape marquante ; le fait de commencer ou de terminer une ou plusieurs tâches. <b>Durée et ressources nulles</b>. Feu vert ou rouge : <b>Go / No Go</b>.</p>
+</div>
+
+<div class="blk">
+<p><b>Activité (3:41)</b> : l'accomplissement effectif d'une tâche (action sur un objet). Consomme du temps et des ressources : main-d'œuvre, matériel, espace, compétences, finances.</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Le diagramme de Gantt (7:29–8:34)</b></p>
+<ul>
+<li><b>Activités</b> : tâches, durées, chemin critique, jalons.</li>
+<li><b>Ressources nécessaires</b> : quand avons-nous besoin de la ressource ?</li>
+<li><b>Ressources disponibles</b> : qui est disponible et quand ? Indisponibilités <b>humaines et matérielles</b>. <b>Unique pour l'ensemble des projets.</b></li>
+</ul>
+<p class="x">→ Indice du prof : parallèle avec le masterplan (le planning général du projet). Unique, sinon une même personne pourrait être planifiée deux fois. Ex. fête : le jour 5, il faut 2 personnes pour décorer, mais Sami est pris sur un autre projet → Léa décore à sa place.</p>
+</div>
+
+<div class="blk">
+<p><b>Opérations précédentes (5:45)</b> : activités avec une <b>dépendance fonctionnelle donc obligatoire</b> entre elles.</p>
+<p><b>Tableau des opérations (6:01)</b> : ID · opération · durée · responsable · opérations précédentes.</p>
+<p class="x">→ Une tâche ne peut commencer que quand ses opérations précédentes sont finies.</p>
+</div>
+
+<div class="blk">
+<p><b>Projet (0:23)</b> : ensemble finalisé d'activités pour répondre à un besoin défini, dans des délais fixés et la limite du budget alloué. Action temporaire (début et fin), objectif, ressources identifiées et limitées. <b>Innovant et unique.</b></p>
+<p><b><span class="st">★</span> SMART (0:51)</b> : Spécifique, Mesurable, Atteignable, Réaliste (respect des ressources), Temporel.</p>
+</div>
+
+<div class="blk" style="display: flex; align-items: center; gap: 7px; margin: 3px 0 5px 0">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #E2B007; flex-shrink: 0"></span>
+<span style="font-weight: 800; color: #806000; letter-spacing: 0.4px">PROBABLE</span>
+</div>
+
+<div class="blk">
+<ul>
+<li><b><span class="st">★</span> 5 aspects (0:51)</b> : fonctionnel (réponse à un besoin) · technique (spécifications, contraintes de mise en œuvre) · organisationnel (mode de fonctionnement) · délais (échéances, planning) · coûts (budget).</li>
+<li><b><span class="st">★</span> 4 étapes, contrôle après chacune (1:40)</b> : conception (objectifs, budget, ressources, contraintes, rentabilité) → planification (structure, tâches, ressources, planning) → réalisation (tâches, problèmes, pilotage des coûts) → clôture (analyser les résultats, capitaliser un savoir-faire, réaffecter les équipes).</li>
+<li><b>Les techniques de planification permettent (3:23)</b> : avant = d'évaluer le projet · pendant = de le piloter, de conseiller sur les décisions · après = d'expliquer les écarts.</li>
+<li><b>Quantification en temps (4:20)</b> <i>(pas à apprendre selon le prof)</i> : expérience du chef de projet, des participants, projets similaires (entreprise, autres entreprises), conseil externe.</li>
+<li><b>Exemples de Gantt de ressources (8:47–9:33)</b> : contraintes (armée, vacances, établissement fermé, autre projet) ; Popov à l'armée, Dupont chef de projet de P1, seule Durand peut faire P1/R.</li>
+</ul>
+</div>
+
+<div class="blk" style="display: flex; align-items: center; gap: 7px; margin: 3px 0 5px 0">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #2E7D32; flex-shrink: 0"></span>
+<span style="font-weight: 800; color: #2E7D32; letter-spacing: 0.4px">POSSIBLE</span>
+</div>
+
+<div class="blk">
+<ul>
+<li><b>But du module (0:14)</b> : devenir un bon chef de projet, avec des outils et méthodes simples et efficaces.</li>
+<li><b>Planification de la durée (2:15)</b> : contrainte externe absolue ; le client peut imposer une contrainte « fixe » ou « variable ».</li>
+<li><b>Analyse de la mission (3:53)</b> : de l'action et de l'objet, décomposition ET / OU.</li>
+<li><b>Outils informatisés (3:35)</b> : facilitent GRANDEMENT le quotidien du chef de projet, mais ne le remplacent pas.</li>
+</ul>
+</div>
+</div>
+<div id="qcmwrap" hidden>
 <div class="bar" id="filters"></div>
 <div id="quiz"></div>
 <p class="note">Uniquement l'essentiel de 0:00 à 11:35, avec les exemples vus ensemble (la fête, Sami et Léa). Les niveaux de probabilité sont une estimation.</p>
+</div>
 </section>
 <section id="v-erreurs" hidden>
 <div id="errs"></div>
@@ -257,24 +406,33 @@ function drawErrs(){
   <div class="ask" id="ask"><p style="margin:0 0 8px">Effacer toutes les erreurs ?</p><button class="ghost" id="clrY">Oui, effacer</button> <button class="ghost" id="clrN">Non</button></div></div>
   <div class="list">${list.map(x=>{const [tl,tc]=TIER[x.t];return `<div class="card err"><span class="cnt">raté ${errs[x.id]}×</span><div class="tier" style="color:${tc}"><span class="dot" style="background:${tc}"></span>${tl} · vidéo ${x.ts}</div><div class="q" style="font-size:18px;margin:6px 0 0">${esc(x.q)}</div><p class="ans">✓ ${esc(x.o[0][0])}</p><p class="why">${esc(x.w)}</p></div>`}).join('')}</div>`;
 }
+function sub(w){
+  document.getElementById('fiche').hidden=w!=='fiche';
+  document.getElementById('qcmwrap').hidden=w!=='qcm';
+  document.querySelectorAll('.sub button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===w));
+}
 function view(v){
+  let w='fiche';
+  if(v==='samedi-qcm'){w='qcm';v='samedi'}
   if(v!=='erreurs')v='samedi';
+  if(v==='samedi')sub(w);
   document.getElementById('v-samedi').hidden=v!=='samedi';
   document.getElementById('v-erreurs').hidden=v!=='erreurs';
   document.getElementById('t-samedi').setAttribute('aria-selected',v==='samedi');
   document.getElementById('t-erreurs').setAttribute('aria-selected',v==='erreurs');
   if(v==='erreurs')drawErrs();
-  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  const h=v==='samedi'&&w==='qcm'?'samedi-qcm':v;if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.v){view(t.dataset.v);return}
-  if(t.dataset.go){if(t.dataset.go==='samedi'&&S.mode==='err')start('all','ess');view(t.dataset.go);return}
+  if(t.dataset.sub){view(t.dataset.sub==='qcm'?'samedi-qcm':'samedi');window.scrollTo({top:0});return}
+  if(t.dataset.go){if(t.dataset.go==='samedi'&&S.mode==='err')start('all','ess');view(t.dataset.go==='samedi'?'samedi-qcm':t.dataset.go);return}
   if(t.classList.contains('chip')){start('all',t.dataset.t);return}
   if(t.classList.contains('opt')){answer(+t.dataset.k);return}
   if(t.id==='nx'){S.i++;draw();window.scrollTo({top:0});return}
   if(t.id==='again'){start(S.mode==='err'?'err':'all',S.tier);return}
-  if(t.id==='train'){start('err');view('samedi');return}
+  if(t.id==='train'){start('err');view('samedi-qcm');return}
   if(t.id==='clr'){document.getElementById('ask').style.display='block';return}
   if(t.id==='clrN'){document.getElementById('ask').style.display='none';return}
   if(t.id==='clrY'){errs={};save();badge();drawErrs();return}
