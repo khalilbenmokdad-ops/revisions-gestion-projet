@@ -1,0 +1,16 @@
+{
+  "name": "Révisions gestion de projet",
+  "short_name": "Révisions GP",
+  "description": "QCM de révision en gestion de projet, jour par jour, avec revue des erreurs.",
+  "lang": "fr",
+  "start_url": "./#samedi",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7e4df",
+  "theme_color": "#141210",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

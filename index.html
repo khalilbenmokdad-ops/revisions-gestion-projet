@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions gestion de projet</title>
+<meta name="claude:search" content="Site de révision en gestion de projet avec un QCM complet, organisé par jour. Chaque réponse fausse est expliquée, et un onglet permet de revoir ses erreurs et de s'entraîner dessus jusqu'à les maîtriser. Questions classées par probabilité d'examen, du quasi certain au possible, avec le timestamp de la vidéo du cours.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#141210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révisions GP">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#efebe6);--mut:light-dark(#5a554f,#b3ada6);--card:light-dark(#ffffff,#221f1c);--line:light-dark(#cfcac3,#3a3631);--acc:light-dark(#c8371e,#ff6a4d);--ok:light-dark(#2e7d32,#6cc070);--okb:light-dark(#e6f3e6,#1d2e1e);--kob:light-dark(#fbe7e3,#36201b);--r:light-dark(#c0392b,#ff6a5c);--o:light-dark(#c45a0a,#ff9a4a);--y:light-dark(#8a6d00,#e3c14a);--g:light-dark(#2e7d32,#6cc070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ink);color:var(--bg);padding:22px 0 0}
+header h1{margin:0;font-size:34px;line-height:1.05;font-weight:800}
+header p{margin:6px 0 16px;color:color-mix(in srgb,var(--bg) 75%,transparent);font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav button{flex:none;border:0;background:transparent;color:inherit;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;font-weight:700;opacity:.75}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+nav button:disabled{opacity:.4;cursor:default}
+nav .badge{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--acc);color:#fff;font-size:13px;line-height:22px;text-align:center}
+</style>
+<header>
+<div class="wrap">
+<h1>Gestion de projet</h1>
+<p>Vidéo « Piloter un projet » · QCM jour par jour</p>
+<nav role="tablist">
+<button role="tab" id="t-samedi" data-v="samedi" aria-selected="true">Samedi · 0:00 → 11:35</button>
+<button role="tab" id="t-erreurs" data-v="erreurs" aria-selected="false">Revoir mes erreurs<span class="badge" id="nb">0</span></button>
+<button role="tab" disabled title="Bientôt">Dimanche · bientôt</button>
+<button role="tab" disabled title="Bientôt">Lundi · bientôt</button>
+</nav>
+</div>
+</header>
+
+<style>
+main{padding:22px 0 60px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.tier{font-size:13px;font-weight:800;letter-spacing:.3px}
+.q{font-size:22px;line-height:1.3;font-weight:700;margin:8px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;min-height:52px;font-size:17px;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--ok);background:var(--okb)}
+.opt.bad{border-color:var(--acc);background:var(--kob)}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:16px}
+.fb.ok{background:var(--okb)}.fb.ko{background:var(--kob)}
+.fb b.h{display:block;font-size:18px;margin-bottom:4px}
+.fb p{margin:6px 0 0}
+.next{margin-top:16px;border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;font-size:17px}
+.big{font-size:52px;line-height:1.05;font-weight:800;margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ghost{border:2px solid var(--ink);background:transparent;border-radius:12px;padding:10px 18px;min-height:48px;font-weight:700}
+.list{display:grid;gap:12px;margin-top:16px}
+.err .ans{margin:8px 0 0;font-weight:700;color:var(--ok)}
+.err .why{margin:6px 0 0;color:var(--mut)}
+.err .cnt{float:right;font-size:13px;color:var(--acc);font-weight:700}
+.empty{text-align:center;padding:40px 22px}
+.note{font-size:13px;color:var(--mut);margin-top:20px}
+.ask{margin-top:12px;display:none}
+</style>
+<main class="wrap">
+<section id="v-samedi">
+<div class="bar" id="filters"></div>
+<div id="quiz"></div>
+<p class="note">Uniquement l'essentiel de 0:00 à 11:35, avec les exemples vus ensemble (la fête, Sami et Léa). Les niveaux de probabilité sont une estimation.</p>
+</section>
+<section id="v-erreurs" hidden>
+<div id="errs"></div>
+</section>
+</main>
+
+<script>
+{
+const Q=[
+{"id":"qc28eit","t":"r","ts":"1:29","q":"En planification, quels sont les trois éléments interdépendants ?","o":[["Le temps, les ressources et les coûts, qui sont interdépendants"],["La qualité, le client et le fournisseur, qui doivent être satisfaits","Ce ne sont pas les trois éléments interdépendants de la planification."],["La conception, la réalisation et la clôture, les étapes du projet","Ce sont des étapes du projet, pas les éléments interdépendants."],["Les temps a, m et b, utilisés pour calculer le temps moyen","Ce sont les 3 temps de la formule du temps moyen."]],"w":"Planifier = connaître à l'avance. Ressources, temps et coûts sont interdépendants : si l'un change, les autres bougent.","p":1},
+{"id":"q8wsvgi","t":"r","ts":"1:29","q":"Le projet doit finir plus tôt que prévu. Comme ressources, temps et coûts sont interdépendants, que se passe-t-il ?","o":[["Il faut plus de ressources ou plus d'argent"],["Rien ne change, car le temps ne dépend de rien","Temps, ressources et coûts sont interdépendants : si le temps change, le reste bouge."],["Le budget baisse forcément, car le projet dure moins","Finir plus vite coûte en général plus, pas moins."],["On supprime un jalon pour gagner du temps","Les jalons n'ont rien à voir avec l'interdépendance ressources, temps, coûts."]],"w":"Moins de temps = plus de ressources ou plus de coûts : les trois sont liés.","p":1},
+{"id":"q1dr3701","t":"r","ts":"1:29","q":"On réduit le budget du projet. Comme ressources, temps et coûts sont interdépendants, que risque-t-il de se passer ?","o":[["Il faudra plus de temps ou moins de ressources"],["Rien, le budget n'a aucun lien avec le temps","Temps, ressources et coûts sont interdépendants."],["Le projet finira forcément plus tôt qu'avant","Moins d'argent ne fait pas gagner de temps, au contraire."],["Il faudra ajouter un jalon de plus au planning","Les jalons n'ont rien à voir avec l'interdépendance ressources, temps, coûts."]],"w":"Les trois sont liés : si les coûts baissent, il faut plus de temps ou moins de ressources.","p":1},
+{"id":"q3ldcb","t":"r","ts":"1:29","q":"Planifier, c'est…","o":[["Connaître à l'avance ; ressources, temps et coûts sont liés"],["Réaliser les tâches prévues en résolvant les problèmes au fur et à mesure","Ça, c'est la réalisation."],["Contrôler les résultats à la fin du projet pour expliquer les écarts","Ça, c'est plutôt la clôture."],["Choisir le bon logiciel, qui fera le planning à la place du chef de projet","Le logiciel aide mais ne planifie pas à ta place."]],"w":"Planifier = connaître à l'avance. Ressources, temps et coûts : interdépendance.","p":1},
+{"id":"q1vkx36u","t":"r","ts":"0:51","q":"Lequel n'est PAS un des 5 aspects d'un projet ?","o":[["Marketing"],["Fonctionnel","C'est un des 5 aspects."],["Organisationnel","C'est un des 5 aspects."],["Délais","C'est un des 5 aspects."]],"w":"Fonctionnel, technique, organisationnel, délais, coûts.","p":1},
+{"id":"qmri0g3","t":"r","ts":"0:51","q":"L'aspect fonctionnel d'un projet, c'est…","o":[["la réponse à un besoin"],["le respect du budget prévu","Ça, c'est l'aspect coûts."],["le respect des échéances du planning","Ça, c'est l'aspect délais."],["le respect d'un mode de fonctionnement","Ça, c'est l'aspect organisationnel."]],"w":"Fonctionnel = besoin · technique = spécifications · organisationnel = fonctionnement · délais = planning · coûts = budget.","p":1},
+{"id":"qe47ork","t":"r","ts":"0:51","q":"L'aspect technique d'un projet, c'est…","o":[["le respect des spécifications et des contraintes de mise en œuvre"],["la réponse à un besoin défini par le client du projet","Ça, c'est l'aspect fonctionnel."],["le respect du budget alloué et des coûts prévus au départ","Ça, c'est l'aspect coûts."],["le respect d'un mode de fonctionnement entre les équipes","Ça, c'est l'aspect organisationnel."]],"w":"Technique = spécifications et contraintes de mise en œuvre.","p":1},
+{"id":"q10rdlpl","t":"r","ts":"0:51","q":"L'aspect organisationnel d'un projet, c'est…","o":[["le respect d'un mode de fonctionnement"],["le respect des spécifications et contraintes","Ça, c'est l'aspect technique."],["la réponse au besoin exprimé","Ça, c'est l'aspect fonctionnel."],["le respect des échéances du planning","Ça, c'est l'aspect délais."]],"w":"Organisationnel = respect d'un mode de fonctionnement.","p":1},
+{"id":"q9hhom","t":"r","ts":"0:51","q":"L'aspect délais d'un projet, c'est…","o":[["le respect des échéances (le planning)"],["la réponse à un besoin du client","Ça, c'est l'aspect fonctionnel."],["le respect des spécifications techniques","Ça, c'est l'aspect technique."],["le respect du budget alloué au projet","Ça, c'est l'aspect coûts."]],"w":"Délais = respect des échéances, c'est-à-dire du planning.","p":1},
+{"id":"quc9gxe","t":"r","ts":"0:51","q":"Que signifie SMART ?","o":[["Spécifique, Mesurable, Atteignable, Réaliste, Temporel"],["Simple, Mesurable, Ambitieux, Rapide, Technique","Seul « Mesurable » est juste."],["Spécifique, Motivant, Accessible, Rentable, Total","Seul « Spécifique » est juste."],["Stratégique, Mesurable, Atteignable, Responsable, Temporel","« Stratégique » et « Responsable » sont faux."]],"w":"Spécifique, Mesurable, Atteignable, Réaliste (dans le respect des ressources), Temporel.","p":1},
+{"id":"qfhjbms","t":"r","ts":"0:51","q":"Dans SMART, que veut dire le S ?","o":[["Spécifique"],["Simple","Ce n'est pas le S de SMART."],["Stratégique","Ce n'est pas le S de SMART."],["Sécurisé","Ce n'est pas le S de SMART."]],"w":"Spécifique, Mesurable, Atteignable, Réaliste, Temporel.","p":1},
+{"id":"qfhiwja","t":"r","ts":"0:51","q":"Dans SMART, que veut dire le A ?","o":[["Atteignable"],["Ambitieux","Ce n'est pas le A de SMART."],["Accepté","Ce n'est pas le A de SMART."],["Analysé","Ce n'est pas le A de SMART."]],"w":"Spécifique, Mesurable, Atteignable, Réaliste, Temporel.","p":1},
+{"id":"q1ikaoep","t":"r","ts":"0:51","q":"Dans SMART, le R veut dire Réaliste. Réaliste par rapport à quoi ?","o":[["Au respect des ressources"],["Au respect du client","Le cours précise : dans le respect des ressources."],["Aux envies de l'équipe","Le cours précise : dans le respect des ressources."],["À la concurrence","Le cours précise : dans le respect des ressources."]],"w":"R = Réaliste, dans le respect des ressources.","p":1},
+{"id":"qfhjaub","t":"r","ts":"0:51","q":"Dans SMART, que veut dire le T ?","o":[["Temporel"],["Technique","Technique est un des 5 aspects, pas une lettre de SMART."],["Total","Ce n'est pas le T de SMART."],["Testable","Ce n'est pas le T de SMART."]],"w":"Temporel : l'objectif a une échéance.","p":1},
+{"id":"q1gza05f","t":"r","ts":"1:40","q":"Quel est le bon ordre des 4 étapes d'un projet ?","o":[["Conception → planification → réalisation → clôture"],["Planification → conception → réalisation → clôture","On conçoit d'abord, puis on planifie."],["Conception → réalisation → planification → clôture","On planifie avant de réaliser."],["Réalisation → conception → planification → clôture","On commence par la conception."]],"w":"Conception, planification, réalisation, clôture, avec un contrôle après chacune.","p":1},
+{"id":"q1hho13r","t":"r","ts":"1:40","q":"Quand fait-on un contrôle dans les étapes d'un projet ?","o":[["Après chaque étape"],["Uniquement à la fin","Il y a un contrôle après chaque étape."],["Uniquement au début","Il y en a après chaque étape."],["Jamais","Il y en a un après chaque étape."]],"w":"Un contrôle après chaque étape : conception, planification, réalisation, clôture.","p":1},
+{"id":"q1j48cfa","t":"r","ts":"1:40","q":"Que fait-on à l'étape de conception ?","o":[["Définir les objectifs, le budget, les ressources, les contraintes, apprécier la rentabilité"],["Analyser les résultats, capitaliser un savoir-faire et réaffecter les équipes","Ça, c'est la clôture."],["Réaliser les tâches, résoudre les problèmes et piloter les coûts et les ressources","Ça, c'est la réalisation."],["Mettre en place la structure du projet, les tâches, les ressources, le planning","Ça, c'est la planification."]],"w":"Conception = on définit le projet : objectifs, budget, ressources, contraintes, rentabilité.","p":1},
+{"id":"qy6eorp","t":"r","ts":"1:40","q":"Pendant quelle étape fait-on le réseau et le Gantt ?","o":[["La planification"],["La conception","La conception définit les objectifs, le budget, les contraintes."],["La réalisation","Pendant la réalisation, on se sert du planning pour suivre."],["La clôture","La clôture analyse les résultats."]],"w":"Planification : structure, tâches, ressources, planning.","p":1},
+{"id":"qtwcksf","t":"r","ts":"1:40","q":"Que fait-on à l'étape de réalisation ?","o":[["Réaliser les tâches, résoudre les problèmes, piloter les coûts et les ressources"],["Définir les objectifs, le budget et apprécier la rentabilité du projet","Ça, c'est la conception."],["Analyser les résultats et capitaliser un savoir-faire pour la suite","Ça, c'est la clôture."],["Définir les tâches, les ressources et faire le planning du projet","Ça, c'est la planification."]],"w":"Réalisation = on fait le travail et on pilote.","p":1},
+{"id":"qy0cukj","t":"r","ts":"1:40","q":"Que fait-on à l'étape de clôture ?","o":[["Analyser les résultats, capitaliser un savoir-faire, réaffecter les équipes"],["Définir les objectifs, le budget, les ressources et apprécier la rentabilité","Ça, c'est la conception."],["Réaliser les tâches, résoudre les problèmes et piloter les coûts","Ça, c'est la réalisation."],["Mettre en place la structure, les tâches, les ressources et le planning","Ça, c'est la planification."]],"w":"Clôture : analyser les résultats, capitaliser un savoir-faire, réaffecter les équipes.","p":1},
+{"id":"q19tzko5","t":"r","ts":"2:27","q":"On détecte un retard au point C (près de la fin). C'est…","o":[["mauvais : constatation"],["bien : décision et action","Ça, c'est le point B."],["pro : analyse et choix des options","Ça, c'est le point A."],["sans importance, on corrigera à la fin du projet","Ce n'est jamais sans importance : plus on détecte tard, moins on a de choix."]],"w":"En C, on ne peut plus agir (sauf de façon irréfléchie) et il est trop tard pour trouver des ressources.","p":1},
+{"id":"q1hrd7j5","t":"r","ts":"2:47","q":"On détecte un retard au point B (milieu). C'est…","o":[["bien : décision et action"],["mauvais : constatation","Ça, c'est le point C."],["pro : analyse et choix des options","Ça, c'est le point A."],["sans importance, on corrigera à la fin du projet","Ce n'est jamais sans importance : plus on détecte tard, moins on a de choix."]],"w":"En B : comprendre la cause, décider d'un remède, informer, trouver des ressources, modifier le planning sans tarder.","p":1},
+{"id":"q10jf89p","t":"r","ts":"3:01","q":"On détecte un retard au point A (début). C'est…","o":[["pro : analyse et choix des options"],["bien : décision et action","Ça, c'est le point B."],["mauvais : constatation","Ça, c'est le point C."],["sans importance, on corrigera à la fin du projet","Ce n'est jamais sans importance : plus on détecte tard, moins on a de choix."]],"w":"Plus on détecte tôt, plus on a de choix : en A, on peut analyser et choisir parmi plusieurs options.","p":1},
+{"id":"q1ajxh4b","t":"r","ts":"2:47","q":"Laquelle de ces actions fait partie de la réaction en B ?","o":[["Modifier sans tarder le planning"],["Simplement constater le retard","Constater, c'est la situation C."],["Attendre la fin du projet","En B, il faut agir vite."],["Annuler le projet","Rien de tel dans le cours."]],"w":"En B : comprendre la cause, décider d'un remède, informer le groupe et la direction ou le mandant, trouver des ressources, modifier le planning sans tarder.","p":1},
+{"id":"q1s2s1af","t":"r","ts":"2:27","q":"Pourquoi faut-il détecter un retard le plus tôt possible ?","o":[["Parce que plus c'est tôt, plus on a de choix"],["Parce que le client paie moins cher au début","Rien de tel dans le cours."],["Parce qu'à la fin, on a encore plus d'options","C'est l'inverse : à la fin, on ne peut que constater."],["Parce qu'au début, il n'y a jamais de retard","Le but est justement de les repérer tôt."]],"w":"Début (A) = analyse et choix des options · milieu (B) = décision et action · fin (C) = constatation.","p":1},
+{"id":"q12l3ps6","t":"r","ts":"4:05","q":"Selon le cours, un événement (ou jalon), c'est…","o":[["Le fait de commencer ou de terminer une ou plusieurs tâches"],["Une tâche importante qui dure plus longtemps que les autres","Un événement a une durée nulle : ce n'est pas une tâche."],["Une réunion obligatoire avec le client chaque semaine","Rien de tel dans le cours."],["Un retard détecté au milieu du projet","Les retards sont un autre sujet."]],"w":"Un événement est une étape marquante : début ou fin d'une ou plusieurs tâches, durée et ressources nulles, Go / No Go.","p":1},
+{"id":"q11u255g","t":"r","ts":"4:05","q":"Un jalon, c'est…","o":[["Une étape marquante, de durée et de ressources nulles, qui sert au Go / No Go"],["Une tâche courte d'un jour, avec peu de ressources, qui sert à faire le point","Un jalon n'a ni durée ni ressources : ce n'est pas une tâche."],["La tâche la plus longue du projet, placée sur le chemin critique","Un jalon est un point, pas une tâche."],["Une personne qui remplace un collègue absent dans le planning","Rien à voir."]],"w":"Le jalon marque le début ou la fin d'une ou plusieurs tâches. Exemple : « salle prête » → Go ou No Go pour la fête.","p":1},
+{"id":"q1nhbzo5","t":"r","ts":"4:35","q":"Quel temps est le plus fréquent, si tout se passe normalement ?","o":[["Le temps probable (m)"],["Le temps optimiste (a)","a, c'est le temps minimal, si tout se passe au mieux."],["Le temps pessimiste (b)","b, c'est le temps maximal, si tout se passe au plus mal."],["Le temps moyen (Te)","Te est le résultat du calcul, pas une des 3 estimations."]],"w":"m = probable : le plus fréquent, si tout se passe normalement, celui qu'on retiendrait s'il fallait n'en choisir qu'un.","p":1},
+{"id":"q17s78fv","t":"r","ts":"4:49","q":"Le temps optimiste (a), c'est…","o":[["le temps MINIMAL, si tout se passe au mieux"],["le temps MAXIMAL, si tout se passe au plus mal","Ça, c'est b, le pessimiste."],["le temps le plus fréquent","Ça, c'est m, le probable."],["le temps moyen calculé","Ça, c'est Te."]],"w":"Optimiste = tout va bien = le temps le plus court possible.","p":1},
+{"id":"q11kjfwk","t":"r","ts":"4:49","q":"« Temps MAXIMAL, si tout se passe au plus mal, sauf catastrophe ». C'est…","o":[["b, le temps pessimiste"],["a, le temps optimiste","a est le temps minimal, l'inverse."],["m, le temps probable","m est le temps quand tout se passe normalement."],["Te, le temps moyen","Te est le résultat du calcul."]],"w":"Pessimiste = tout va mal = le temps le plus long (mais on exclut la catastrophe).","p":1},
+{"id":"q1d896et","t":"r","ts":"5:02","q":"Quelle est la formule du temps moyen (Te) ?","o":[["(a + 4m + b) / 6"],["(a + m + b) / 3","C'est une moyenne simple : dans la formule du cours, m compte 4 fois et on divise par 6."],["(4a + m + b) / 6","C'est m, le temps probable, qui compte 4 fois, pas a."],["(a + 4m + b) / 4","On divise par 6, parce que 1 + 4 + 1 = 6."]],"w":"m (le probable) compte 4 fois car c'est le cas le plus réaliste, et on divise par 6 car 1 + 4 + 1 = 6.","p":1},
+{"id":"q1iascuh","t":"r","ts":"5:02","q":"a = 2 j, m = 5 j, b = 14 j. Combien vaut Te ?","o":[["6 jours"],["5 jours","5, c'est m. Mais b (14) est très loin de m : il tire la moyenne vers le haut."],["7 jours","Refais le calcul : 2 + 20 + 14 = 36, et 36 / 6 = 6."],["21 jours","21 = 2 + 5 + 14 : tu as additionné sans multiplier m par 4 ni diviser par 6."]],"w":"Te = (2 + 4×5 + 14) / 6 = 36 / 6 = 6 jours.","p":1},
+{"id":"qida68b","t":"r","ts":"5:17","q":"Sans calculer : a = 3, m = 6, b = 9. Combien vaut Te ?","o":[["6 jours"],["7 jours","a est 3 en dessous de m et b 3 au-dessus : ils s'annulent, Te ne peut pas dépasser m."],["9 jours","9, c'est b, le pessimiste."],["18 jours","18 = 3 + 6 + 9, sans la formule."]],"w":"a et b sont à égale distance de m, donc ils s'annulent : Te = m = 6.","p":1},
+{"id":"qbclzvg","t":"r","ts":"5:45","q":"Les opérations précédentes sont des activités liées par…","o":[["une dépendance fonctionnelle, donc obligatoire"],["une simple préférence du chef de projet","C'est une obligation, pas un choix."],["le fait d'avoir le même responsable désigné","Le responsable n'a rien à voir."],["le fait d'utiliser le même budget ou les mêmes ressources","Rien à voir."]],"w":"Une tâche ne peut commencer que quand ses opérations précédentes sont finies : on ne décore pas une salle pas encore réservée.","p":1},
+{"id":"qo0qlw5","t":"r","ts":"6:01","q":"Laquelle de ces colonnes ne fait PAS partie du tableau des opérations ?","o":[["Coût"],["Durée","Elle en fait partie."],["Responsable","Elle en fait partie."],["Opérations précédentes","Elle en fait partie."]],"w":"5 colonnes : ID, opération, durée, responsable, opérations précédentes.","p":1},
+{"id":"qf04d1s","t":"r","ts":"6:24","q":"Que signifie DDTO ?","o":[["Date de début de la tâche au plus tôt"],["Date de début de la tâche au plus tard","« Au plus tard » se termine par A : DDTA."],["Date de fin de la tâche au plus tôt","La fin, c'est F en 2e lettre : DFTO."],["Durée de la tâche optimiste","Les 4 sigles sont des dates, pas des durées."]],"w":"D = date, D = début, T = tâche, O = au plus tôt. C'est le premier jour où la tâche peut commencer.","p":1},
+{"id":"qf041b2","t":"r","ts":"6:24","q":"Que signifie DDTA ?","o":[["Date de début de la tâche au plus tard"],["Date de début de la tâche au plus tôt","« Au plus tôt » se termine par O : DDTO."],["Date de fin de la tâche au plus tard","La fin, c'est F en 2e lettre : DFTA."],["Délai de la tâche ajusté","Ce sigle n'existe pas dans le cours."]],"w":"D = date, D = début, T = tâche, A = au plus tard. C'est le dernier jour où on peut commencer sans retarder le projet.","p":1},
+{"id":"qeysihe","t":"r","ts":"6:24","q":"Que signifie DFTO ?","o":[["Date de fin de la tâche au plus tôt"],["Date de fin de la tâche au plus tard","« Au plus tard » se termine par A : DFTA."],["Date de début de la tâche au plus tôt","Le début, c'est D en 2e lettre : DDTO."],["Durée finale de la tâche optimiste","Les 4 sigles sont des dates."]],"w":"D = date, F = fin, T = tâche, O = au plus tôt. C'est le premier jour où la tâche peut être finie.","p":1},
+{"id":"qagobon","t":"r","ts":"6:24","q":"Dans la case d'une tâche, où se trouve la DFTA ?","o":[["En bas à droite"],["En haut à droite","En haut à droite, c'est la DFTO (fin au plus tôt)."],["En bas à gauche","En bas à gauche, c'est la DDTA (début au plus tard)."],["En haut à gauche","En haut à gauche, c'est la DDTO (début au plus tôt)."]],"w":"Ligne du bas = au plus tard, colonne de droite = fin. Donc la fin au plus tard est en bas à droite.","p":1},
+{"id":"qgcawkb","t":"r","ts":"6:24","q":"Dans la case d'une tâche, que représente la ligne du haut ?","o":[["Les dates au plus tôt"],["Les dates au plus tard","Les dates au plus tard sont sur la ligne du bas."],["Les 3 temps a, m, b","La case contient des dates, pas les 3 temps."],["Les marges","Les marges ne sont pas écrites dans la case."]],"w":"Haut = au plus tôt (dès que les tâches d'avant sont finies), bas = au plus tard (dernier moment sans retarder le projet).","p":1},
+{"id":"qdkq9g9","t":"r","ts":"6:24","q":"Quelle est la formule de la date de fin au plus tôt ?","o":[["Date de fin au plus tôt = date de début au plus tôt + durée"],["Date de fin au plus tôt = date de début au plus tôt − durée","La fin vient après le début : on ajoute la durée."],["Date de fin au plus tôt = durée × 2","Rien de tel."],["Date de fin au plus tôt = date de fin au plus tard + marge","Ce n'est pas la formule du cours."]],"w":"Fin au plus tôt = début au plus tôt + durée.","p":1},
+{"id":"q4e7jh8","t":"r","ts":"6:24","q":"Une tâche a DDTO = 6 et dure 4 jours. Quelle est sa DFTO ?","o":[["10"],["2","Tu as soustrait : la fin, c'est début + durée."],["4","4, c'est la durée, pas la date de fin."],["24","Tu as multiplié : il faut additionner."]],"w":"DFTO = DDTO + durée = 6 + 4 = 10.","p":1},
+{"id":"qrvs2w6","t":"r","ts":"6:45","q":"Sur le réseau d'activité, que représentent les cases grises ?","o":[["Le chemin critique"],["Le chemin non critique","Le non critique, ce sont les cases blanches."],["Les jalons","Les jalons ne sont pas des cases grises."],["Les tâches terminées","Le réseau est un plan, il ne montre pas l'avancement."]],"w":"Gris = chemin critique (aucun retard possible). Blanc = chemin non critique (on a un peu de temps).","p":1},
+{"id":"q1eqdp9f","t":"r","ts":"6:45","q":"Sur le réseau d'activité, que représentent les cases blanches ?","o":[["Le chemin non critique"],["Le chemin critique","Le critique, ce sont les cases grises."],["Les tâches annulées","Rien de tel dans le cours."],["Les ressources","Les ressources apparaissent dans le Gantt."]],"w":"Blanc = non critique : ces tâches ont de la marge. La liste des invités peut attendre, la fête reste à la même date.","p":1},
+{"id":"q1rh6akg","t":"r","ts":"6:45","q":"Le chemin critique, c'est…","o":[["Les tâches sans marge : tout retard retarde le projet"],["Les tâches qui ont le plus de marge dans tout le projet","C'est l'inverse : elles n'ont aucune marge."],["Le chemin le plus court entre le début et la fin du réseau","C'est le plus long du réseau."],["Les tâches les plus chères, à surveiller en priorité","Le chemin critique parle de temps, pas de coût."]],"w":"Aucune marge : si la décoration prend 1 jour de plus, la fête est repoussée d'un jour.","p":1},
+{"id":"q12wybtd","t":"r","ts":"6:45","q":"Qu'est-ce qu'une marge ?","o":[["Le retard qu'une tâche peut prendre sans causer de problème"],["Le budget qui reste disponible à la fin du projet","La marge parle de temps, pas d'argent."],["La durée totale qu'une tâche met pour être réalisée","Ça, c'est la durée. La marge est un retard possible."],["Le temps qui sépare la fin d'un projet du début du suivant","La marge concerne une tâche à l'intérieur d'un projet."]],"w":"Marge = retard possible. C'est l'écart entre « au plus tôt » et « au plus tard ».","p":1},
+{"id":"q1510vtr","t":"r","ts":"6:45","q":"La marge TOTALE, c'est le retard possible…","o":[["sans décaler la fin du projet"],["sans décaler la tâche suivante","Ça, c'est la marge LIBRE."],["sans dépasser le budget","La marge concerne le temps."],["sans changer de responsable","Rien à voir avec les responsables."]],"w":"Totale = tout le projet. Libre = la tâche d'après.","p":1},
+{"id":"ql2pq6g","t":"r","ts":"6:45","q":"La marge LIBRE, c'est le retard possible…","o":[["sans décaler la tâche suivante"],["sans décaler la fin du projet","Ça, c'est la marge TOTALE."],["sans prévenir le client","Rien de tel dans le cours."],["sans utiliser de ressources","La marge concerne le temps."]],"w":"Libre = on ne gêne personne, même pas la tâche juste après.","p":1},
+{"id":"qtb6paw","t":"r","ts":"6:45","q":"Fête : la liste des invités a 4 jours de marge totale et 0 de marge libre. Elle prend 1 jour de retard. Que se passe-t-il ?","o":[["Les invitations partent 1 jour plus tard, mais la fête ne bouge pas"],["La fête est repoussée d'un jour, car toute la suite est décalée","Non : avec 4 jours de marge totale, la fin du projet (la fête) n'est pas touchée."],["Rien ne bouge, ni les invitations ni la fête, grâce à la marge","Avec 0 de marge libre, la tâche suivante (les invitations) est forcément décalée."],["La décoration est décalée d'un jour, puis la fête aussi","La décoration ne vient pas après la liste, et la fête ne bouge pas."]],"w":"Marge libre 0 → la tâche suivante est décalée. Marge totale 4 → la fin du projet ne bouge pas.","p":1},
+{"id":"qfkbj2e","t":"r","ts":"7:29","q":"Un diagramme de Gantt, c'est…","o":[["Un planning en barres : une ligne par tâche sur un calendrier"],["Un tableau avec les coûts de chaque tâche et le budget","Le Gantt montre le temps, pas les coûts."],["Un schéma de cases reliées par des flèches, sans dates","Ça ressemble au réseau d'activité, pas au Gantt."],["Une formule pour calculer le temps moyen d'une tâche","Ça, c'est la formule du temps moyen."]],"w":"Le Gantt est un planning en barres : la longueur de chaque barre correspond à la durée de la tâche.","p":1},
+{"id":"qa12ugo","t":"r","ts":"7:36","q":"Que montre le Gantt par activités ?","o":[["Les tâches, leurs durées, le chemin critique et les jalons"],["Qui est disponible et quand, avec les absences de chacun","Ça, c'est le Gantt par ressources disponibles."],["Quand on a besoin de chaque ressource pendant le projet","Ça, c'est le Gantt par ressources nécessaires."],["Le budget de chaque tâche et le coût total du projet entier","Le budget n'est pas un Gantt."]],"w":"Activités = quoi et quand : les barres des tâches, le chemin critique et les jalons.","p":1},
+{"id":"q1w0e67c","t":"r","ts":"8:03","q":"Quel Gantt répond à « quand avons-nous besoin de la ressource ? »","o":[["Le Gantt par ressources nécessaires"],["Le Gantt par ressources disponibles","Lui répond à « qui est disponible, et quand ? »."],["Le Gantt par activités","Lui montre les tâches et le chemin critique."],["Le réseau d'activité","Le réseau n'est pas un Gantt."]],"w":"Nécessaires = quand on a besoin. Exemple : jours 4 à 7, 2 personnes pour décorer.","p":1},
+{"id":"qv172q9","t":"r","ts":"8:19","q":"Quel Gantt répond à « qui est disponible, et quand ? »","o":[["Le Gantt par ressources disponibles"],["Le Gantt par ressources nécessaires","Lui répond à « quand avons-nous besoin de la ressource ? »."],["Le Gantt par activités","Lui montre les tâches."],["Le tableau des opérations","Ce n'est pas un Gantt."]],"w":"Disponibles = qui et quand, en tenant compte des indisponibilités humaines et matérielles.","p":1},
+{"id":"q1tc4d6d","t":"r","ts":"8:19","q":"De quoi le Gantt par ressources disponibles doit-il tenir compte ?","o":[["Des indisponibilités humaines et matérielles"],["Uniquement des vacances des collaborateurs","Pas seulement : armée, autre projet, établissement fermé…"],["Uniquement des machines et du matériel disponible","Les personnes comptent aussi."],["Du prix de chaque tâche et du budget restant","Il parle de disponibilité, pas de prix."]],"w":"Humaines (armée, vacances, autre projet) et matérielles (établissement fermé, machine indisponible).","p":1},
+{"id":"qmc0ito","t":"r","ts":"8:34","q":"Quel Gantt doit être unique pour l'ensemble des projets ?","o":[["Le Gantt par ressources disponibles"],["Le Gantt par activités","Chaque projet a ses propres activités."],["Le Gantt par ressources nécessaires","Les besoins sont propres à chaque projet."],["Aucun","Il y en a bien un qui doit être unique."]],"w":"Le Gantt par ressources disponibles doit être unique pour l'ensemble des projets.","p":1},
+{"id":"qj59rdc","t":"r","ts":"8:34","q":"Pourquoi ce Gantt doit-il être unique pour tous les projets ?","o":[["Pour qu'une même personne ne soit pas planifiée deux fois en même temps"],["Pour économiser du temps et du papier lors de la préparation des plannings","Ce n'est pas la raison."],["Parce qu'une entreprise ne mène jamais plus d'un projet à la fois","Il y en a souvent plusieurs, d'où le besoin."],["Parce que le client exige de voir un seul planning pour tous ses projets","Rien de tel dans le cours."]],"w":"Si chaque projet avait son planning, Sami pourrait être prévu sur deux projets le même jour.","p":1},
+{"id":"qugb1mv","t":"r","ts":"8:19","q":"Fête : le jour 5, il faut 2 personnes pour décorer, mais Sami est pris sur un autre projet. Quel Gantt permet de le voir et de trouver une solution ?","o":[["Le Gantt par ressources disponibles"],["Le Gantt par activités, avec le chemin critique","Il montre les tâches, pas qui est absent."],["Le réseau d'activité avec ses marges","Il montre l'ordre des tâches, pas les personnes."],["La formule du temps moyen","Elle sert à estimer les durées."]],"w":"On voit que Sami manque le jour 5 → Léa décore à sa place.","p":1},
+{"id":"q1kfiigg","t":"r","ts":"10:00","q":"Pour le Gantt au plus tard, on place les tâches…","o":[["Depuis la fin du projet, chacune au dernier moment"],["Depuis le début du projet, chacune dès que possible","Ça, c'est le Gantt au plus tôt."],["Par ordre de coût, de la plus chère à la moins chère","Le coût n'intervient pas."],["Dans l'ordre du tableau des opérations, sans calcul","Il y a une règle : au dernier moment sans retarder la fin."]],"w":"Au plus tôt : depuis le début. Au plus tard : depuis la fin.","p":1},
+{"id":"q1vteb6f","t":"r","ts":"10:00","q":"Pourquoi faire un Gantt au plus tôt ET un au plus tard ?","o":[["Pour voir, en comparant, quelles tâches ont de la marge"],["Parce que le client exige toujours deux plannings différents","C'est un outil pour le chef de projet."],["Pour obtenir deux dates de fin possibles pour le projet","La fin du projet est la même dans les deux : seules les tâches avec marge bougent."],["Pour savoir combien de ressources il faut acheter en plus","Ce n'est pas le but de la comparaison."]],"w":"Une tâche qui bouge entre les deux a de la marge ; une qui ne bouge pas est critique.","p":1},
+{"id":"q1sm4qe5","t":"r","ts":"10:00","q":"Une tâche est exactement au même endroit dans le Gantt au plus tôt et au plus tard. Cela veut dire…","o":[["qu'elle est sur le chemin critique"],["qu'elle a beaucoup de marge","Au contraire : si elle ne bouge pas, l'écart (la marge) est de 0."],["qu'elle est terminée","Le Gantt est un plan, pas un suivi."],["que c'est un jalon","Un jalon n'a pas de barre : sa durée est nulle."]],"w":"Même place = écart de 0 entre tôt et tard = aucune marge = chemin critique. Réserver la salle : jour 1 dans les deux.","p":1},
+{"id":"q1t0dwd0","t":"o","ts":"0:23","q":"Lequel de ces éléments ne fait PAS partie de la définition d'un projet ?","o":[["Un budget illimité"],["Un besoin défini","Il en fait partie."],["Des délais fixés","Ils en font partie."],["Des ressources identifiées et limitées","Elles en font partie."]],"w":"Projet : besoin défini, délais fixés, dans la limite du budget alloué ; action temporaire, ressources identifiées et limitées.","p":0},
+{"id":"q1yxuli","t":"o","ts":"0:23","q":"L'essence d'un projet est d'être…","o":[["innovant et unique"],["répétitif et standard","C'est l'inverse d'un projet."],["rapide et économique","Ce n'est pas la définition du cours."],["permanent","Un projet est temporaire : il a un début et une fin."]],"w":"L'essence d'un projet est d'être innovant et unique.","p":0},
+{"id":"qpkbq8a","t":"o","ts":"3:41","q":"Une activité, c'est…","o":[["L'accomplissement effectif d'une tâche, qui consomme du temps et des ressources"],["Une étape marquante de durée nulle, qui sert à donner le feu vert pour la suite","Ça, c'est un jalon."],["Une personne de l'équipe, affectée à une ou plusieurs tâches du projet","Une personne est une ressource."],["Le budget prévu pour une tâche, calculé avec le coût des ressources","Rien à voir."]],"w":"Une activité consomme du temps et des ressources : main-d'œuvre, matériel, espace, compétences, finances.","p":0},
+{"id":"qxm67n3","t":"y","ts":"3:23","q":"Les techniques de planification permettent, avant / pendant / après le projet…","o":[["d'évaluer / de piloter / d'expliquer les écarts"],["de piloter / d'évaluer / d'expliquer les écarts","Avant, on évalue ; pendant, on pilote."],["d'expliquer les écarts / de piloter / d'évaluer","C'est l'ordre inverse."],["de recruter / de vendre / de facturer","Rien de tel dans le cours."]],"w":"Avant = évaluer · pendant = piloter et conseiller sur les décisions · après = expliquer les écarts.","p":0},
+{"id":"qgzx69b","t":"y","ts":"3:35","q":"Les outils informatisés de planification…","o":[["Facilitent grandement le travail du chef de projet, sans le remplacer"],["Remplacent le chef de projet, qui n'a plus qu'à valider les plannings","Ils ne le remplacent pas."],["Sont inutiles, car un bon chef de projet planifie tout de tête","Ils facilitent grandement le quotidien."],["Sont interdits, car ils rendent les plannings moins fiables","Rien de tel."]],"w":"Ils facilitent grandement, mais ne remplacent pas le chef de projet.","p":0},
+{"id": "qbut1", "t": "g", "ts": "0:14", "q": "Selon le cours, quel est le but du module « Piloter un projet » ?", "o": [["Devenir un bon chef de projet grâce à des outils et des méthodes simples et efficaces"], ["Apprendre à programmer une application de gestion de projet de A à Z", "Le module apprend à piloter un projet, pas à programmer."], ["Obtenir une certification officielle de chef de projet en fin d'année", "Rien de tel dans le cours."], ["Savoir remplacer le chef de projet par un logiciel de planification", "Au contraire : les outils aident le chef de projet mais ne le remplacent pas."]], "w": "But du module : apprendre à piloter un projet, devenir un BON chef de projet en acquérant des outils et des méthodes simples et efficaces."},
+{"id":"q3s2hdu","t":"g","ts":"2:15","q":"Selon le cours, la durée du projet est…","o":[["une contrainte externe absolue, que le client peut imposer fixe ou variable"],["une contrainte interne que le chef de projet peut changer quand il veut","La durée est une contrainte externe et absolue."],["toujours choisie par l'équipe à la fin de l'étape de conception","C'est souvent le client qui l'impose."],["sans importance tant que le budget prévu est bien respecté","C'est une contrainte absolue."]],"w":"Contrainte externe absolue ; le client peut imposer une contrainte « fixe » ou « variable ».","p":0},
+{"id":"q3ldtlh","t":"g","ts":"3:53","q":"L'analyse de la mission utilise une décomposition…","o":[["ET / OU, de l'action et de l'objet"],["en 3 temps : optimiste, probable, pessimiste","Ça, c'est le calcul du temps moyen."],["en 5 aspects, du fonctionnel aux coûts","Ça, ce sont les aspects du projet."],["par ressources nécessaires et disponibles","Ça, ce sont des Gantt."]],"w":"Analyse de l'action et analyse de l'objet, chacune par décomposition ET ou OU.","p":0},
+{"id":"q1lv939r","t":"g","ts":"4:20","q":"Laquelle de ces sources n'est PAS citée pour estimer les durées (quantification en temps) ?","o":[["Le prix de vente du produit"],["L'expérience du chef de projet","Elle est citée."],["Des projets similaires","Ils sont cités."],["Le conseil externe","Il est cité."]],"w":"Expérience du chef de projet et des participants, projets similaires, conseil externe. Le prof dit que ce n'est pas à apprendre.","p":0},
+{"id":"qjaxkte","t":"g","ts":"9:14","q":"Dans l'exemple de Gantt de ressources, pourquoi faut-il placer P1/R quand Durand est disponible ?","o":[["Parce que Durand est la seule capable de faire cette tâche"],["Parce que Durand est cheffe de projet de P1 depuis le début","Le chef de projet de P1, c'est Dupont."],["Parce que Durand revient de l'armée juste à ce moment-là","C'est Popov qui est à l'armée."],["Parce que P1/R est la tâche la plus courte du projet","La raison est la compétence unique."]],"w":"Popov est à l'armée · Dupont est chef de projet de P1 · seule Durand peut faire P1/R.","p":0},
+{"id":"q1dpay52","t":"g","ts":"9:14","q":"Dans l'exemple, pourquoi Dupont est-il affecté à P1 ?","o":[["Parce qu'il est chef de projet de P1"],["Parce qu'il est à l'armée","C'est Popov qui est à l'armée."],["Parce qu'il est seul capable de P1/R","Ça, c'est Durand."],["Parce qu'il est en vacances","Rien de tel."]],"w":"Popov à l'armée · Dupont chef de projet de P1 · seule Durand peut faire P1/R.","p":0},
+{"id":"q1i9ni2z","t":"g","ts":"10:00","q":"Dans l'exercice de Gantt, quelles tâches durent 10 ?","o":[["A, C et E"],["B, D et F","Elles durent 5."],["A, B et C","B dure 5."],["Toutes les tâches","B, D, F et G durent 5."]],"w":"A = 10, B = 5, C = 10, D = 5, E = 10, F = 5, G = 5.","p":0},
+{"id":"q7krfbp","t":"g","ts":"10:59","q":"Dans l'exercice, que vaut 1 pictogramme ?","o":[["1 ressource humaine à 100 %"],["1 jour de travail","Le pictogramme représente une personne."],["1 tâche du réseau","Les tâches sont des barres."],["1 000 francs","Il n'y a pas d'argent dans l'exercice."]],"w":"1 pictogramme (un petit bonhomme) = 1 ressource humaine à 100 %.","p":0},
+{"id": "qschema2", "t": "g", "ts": "1:17", "q": "Dans le schéma du projet, quels sont les deux éléments qui alimentent les activités ?", "o": [["Les ressources et les informations"], ["Le temps et le pilotage", "Eux agissent sur les activités de l'extérieur (flèches rouges)."], ["Les objectifs et le temps", "Les objectifs sont le résultat des activités."], ["Le pilotage et les objectifs", "Le pilotage encadre, les objectifs sont le résultat."]], "w": "Ressources (personnes, outils, argent) et informations alimentent les activités (flèches bleues)."}
+];
+const MIG={"v2-49":"qc28eit","v2-50":"q8wsvgi","v2-46":"q3ldcb","v2-41":"q1vkx36u","v2-40":"quc9gxe","v2-42":"q1gza05f","v2-43":"q1hho13r","v2-44":"qy6eorp","v2-45":"qy0cukj","v2-23":"q19tzko5","v2-24":"q1hrd7j5","v2-25":"q10jf89p","v2-26":"q1ajxh4b","v2-27":"q11u255g","v2-3":"q1nhbzo5","v2-4":"q17s78fv","v2-5":"q11kjfwk","v2-0":"q1d896et","v2-1":"q1iascuh","v2-2":"qida68b","v2-36":"qbclzvg","v2-37":"qo0qlw5","v2-6":"qf04d1s","v2-7":"qf041b2","v2-8":"qeysihe","v2-9":"qagobon","v2-10":"qgcawkb","v2-11":"qdkq9g9","v2-12":"q4e7jh8","v2-13":"qrvs2w6","v2-14":"q1eqdp9f","v2-19":"q1rh6akg","v2-15":"q12wybtd","v2-16":"q1510vtr","v2-17":"ql2pq6g","v2-18":"qtb6paw","v2-29":"qa12ugo","v2-30":"q1w0e67c","v2-31":"qv172q9","v2-32":"q1tc4d6d","v2-33":"qmc0ito","v2-34":"qj59rdc","v2-35":"qugb1mv","v2-21":"q1kfiigg","v2-22":"q1vteb6f","v2-20":"q1sm4qe5","v2-38":"q1t0dwd0","v2-39":"q1yxuli","v2-28":"qpkbq8a","v2-47":"qxm67n3","v2-48":"qgzx69b"};
+const TIER={r:['Quasi certain · ★ cité par le prof','var(--r)'],o:['Très probable','var(--o)'],y:['Probable','var(--y)'],g:['Possible','var(--g)']};
+const KEY='gp-samedi-erreurs-v3';
+let errs={};
+try{errs=JSON.parse(localStorage.getItem(KEY)||'null');if(!errs){errs={};const o=JSON.parse(localStorage.getItem('gp-samedi-erreurs-v2')||'{}')||{};for(const k in o)if(MIG[k])errs[MIG[k]]=o[k];localStorage.setItem(KEY,JSON.stringify(errs))}}catch(e){errs=errs||{}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(errs))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const byId=Object.fromEntries(Q.map(x=>[x.id,x]));
+let S={mode:'all',tier:'all',queue:[],i:0,score:0,done:false};
+
+function badge(){const n=Object.keys(errs).length;document.getElementById('nb').textContent=n}
+function filters(){
+  const f=[['all','Tout ('+Q.length+')',''],...Object.entries(TIER).map(([k,v])=>[k,v[0]+' ('+Q.filter(x=>x.t===k).length+')',v[1]])];
+  document.getElementById('filters').innerHTML=f.map(([k,l,c])=>`<button class="chip" data-t="${k}" aria-pressed="${S.tier===k&&S.mode==='all'}">${c?`<span class="dot" style="background:${c}"></span>`:''}${l}</button>`).join('');
+}
+function start(mode,tier){
+  S.mode=mode;S.tier=tier||'all';
+  let pool=mode==='err'?Q.filter(x=>errs[x.id]):Q.filter(x=>S.tier==='all'||(S.tier==='p'?x.p:x.t===S.tier));
+  S.queue=(mode==='err'?shuf(pool):pool).map(x=>x.id);S.i=0;S.score=0;S.done=false;
+  filters();draw();
+}
+function draw(){
+  const box=document.getElementById('quiz');
+  if(!S.queue.length){box.innerHTML='<div class="card empty"><div class="big">Rien à revoir</div><p>Aucune erreur enregistrée.</p></div>';return}
+  if(S.i>=S.queue.length){return end()}
+  const x=byId[S.queue[S.i]],[tl,tc]=TIER[x.t],n=S.queue.length;
+  const opts=shuf(x.o.map((o,k)=>({t:o[0],why:o[1],ok:k===0})));
+  S.cur=opts;
+  box.innerHTML=`<div class="meta"><span>${S.mode==='err'?'Mes erreurs · ':''}Question ${S.i+1} / ${n}</span><span>Score : ${S.score}</span></div>
+  <div class="prog"><i style="width:${S.i/n*100}%"></i></div>
+  <div class="card"><div class="tier" style="color:${tc}"><span class="dot" style="background:${tc}"></span>${tl} · vidéo ${x.ts}</div>
+  <div class="q">${esc(x.q)}</div>
+  <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>
+  <div id="fb"></div></div>`;
+}
+function answer(k){
+  const x=byId[S.queue[S.i]],o=S.cur[k],good=S.cur.find(z=>z.ok);
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(S.cur[j].ok)b.classList.add('good');else if(j===k)b.classList.add('bad')});
+  let h;
+  if(o.ok){S.score++;h=`<div class="fb ok"><b class="h">Juste !</b><p>${esc(x.w)}</p></div>`;
+    if(errs[x.id]&&S.mode==='err'){delete errs[x.id];save()}}
+  else{errs[x.id]=(errs[x.id]||0)+1;save();
+    h=`<div class="fb ko"><b class="h">Faux</b><p><b>Tu as répondu :</b> ${esc(o.t)}. ${esc(o.why||'')}</p><p><b>Bonne réponse :</b> ${esc(good.t)}.</p><p><b>Pourquoi :</b> ${esc(x.w)}</p></div>`}
+  badge();
+  document.getElementById('fb').innerHTML=h+`<button class="next" id="nx">${S.i+1<S.queue.length?'Question suivante →':'Voir mon score'}</button>`;
+  document.getElementById('nx').focus();
+}
+function end(){
+  const n=S.queue.length,p=Math.round(S.score/n*100),ne=Object.keys(errs).length;
+  const msg=p===100?'Parfait, tu maîtrises à 100 % !':p>=80?'Très bien, encore un petit effort.':p>=50?'Pas mal, revois tes erreurs.':'Revois la fiche puis tes erreurs.';
+  document.getElementById('quiz').innerHTML=`<div class="card"><div class="tier" style="color:var(--acc)">${S.mode==='err'?'Entraînement sur mes erreurs':'Résultat'}</div>
+  <div class="big">${S.score} / ${n}</div><p style="font-size:20px;margin:0"><b>${p} %</b> · ${msg}</p>
+  <p style="color:var(--mut)">${ne?ne+' question'+(ne>1?'s':'')+' à revoir dans « Revoir mes erreurs ».':'Aucune erreur en attente.'}</p>
+  <div class="row"><button class="next" style="margin:0" data-go="erreurs">Revoir mes erreurs</button><button class="ghost" id="again">Recommencer</button></div></div>`;
+}
+function drawErrs(){
+  const list=Q.filter(x=>errs[x.id]);
+  const box=document.getElementById('errs');
+  if(!list.length){box.innerHTML=`<div class="card empty"><div class="big">0 erreur</div><p>Tout est maîtrisé pour l'instant. Fais le QCM de samedi pour vérifier.</p><button class="next" data-go="samedi">Aller au QCM</button></div>`;return}
+  box.innerHTML=`<div class="card"><div class="big">${list.length} à revoir</div><p style="margin:0">Une question sort de cette liste quand tu y réponds juste en t'entraînant.</p>
+  <div class="row"><button class="next" style="margin:0" id="train">S'entraîner sur mes erreurs</button><button class="ghost" id="clr">Tout effacer</button></div>
+  <div class="ask" id="ask"><p style="margin:0 0 8px">Effacer toutes les erreurs ?</p><button class="ghost" id="clrY">Oui, effacer</button> <button class="ghost" id="clrN">Non</button></div></div>
+  <div class="list">${list.map(x=>{const [tl,tc]=TIER[x.t];return `<div class="card err"><span class="cnt">raté ${errs[x.id]}×</span><div class="tier" style="color:${tc}"><span class="dot" style="background:${tc}"></span>${tl} · vidéo ${x.ts}</div><div class="q" style="font-size:18px;margin:6px 0 0">${esc(x.q)}</div><p class="ans">✓ ${esc(x.o[0][0])}</p><p class="why">${esc(x.w)}</p></div>`}).join('')}</div>`;
+}
+function view(v){
+  if(v!=='erreurs')v='samedi';
+  document.getElementById('v-samedi').hidden=v!=='samedi';
+  document.getElementById('v-erreurs').hidden=v!=='erreurs';
+  document.getElementById('t-samedi').setAttribute('aria-selected',v==='samedi');
+  document.getElementById('t-erreurs').setAttribute('aria-selected',v==='erreurs');
+  if(v==='erreurs')drawErrs();
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.v){view(t.dataset.v);return}
+  if(t.dataset.go){if(t.dataset.go==='samedi'&&S.mode==='err')start('all','all');view(t.dataset.go);return}
+  if(t.classList.contains('chip')){start('all',t.dataset.t);return}
+  if(t.classList.contains('opt')){answer(+t.dataset.k);return}
+  if(t.id==='nx'){S.i++;draw();window.scrollTo({top:0});return}
+  if(t.id==='again'){start(S.mode==='err'?'err':'all',S.tier);return}
+  if(t.id==='train'){start('err');view('samedi');return}
+  if(t.id==='clr'){document.getElementById('ask').style.display='block';return}
+  if(t.id==='clrN'){document.getElementById('ask').style.display='none';return}
+  if(t.id==='clrY'){errs={};save();badge();drawErrs();return}
+});
+window.addEventListener('hashchange',()=>view(location.hash.slice(1)));
+badge();start('all','all');view(location.hash.slice(1));
+}
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
