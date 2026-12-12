@@ -191,6 +191,7 @@ const Q=[
 {"id":"q7krfbp","t":"g","ts":"10:59","q":"Dans l'exercice, que vaut 1 pictogramme ?","o":[["1 ressource humaine à 100 %"],["1 jour de travail","Le pictogramme représente une personne."],["1 tâche du réseau","Les tâches sont des barres."],["1 000 francs","Il n'y a pas d'argent dans l'exercice."]],"w":"1 pictogramme (un petit bonhomme) = 1 ressource humaine à 100 %.","p":0},
 {"id":"qschema2","t":"g","ts":"1:17","q":"Dans le schéma du projet, quels sont les deux éléments qui alimentent les activités ?","o":[["Les ressources et les informations"],["Le temps et le pilotage","Eux agissent sur les activités de l'extérieur (flèches rouges)."],["Les objectifs et le temps","Les objectifs sont le résultat des activités."],["Le pilotage et les objectifs","Le pilotage encadre, les objectifs sont le résultat."]],"w":"Ressources (personnes, outils, argent) et informations alimentent les activités (flèches bleues)."}
 ];
+const ESS=new Set(["qc28eit","qbonus19","q1vkx36u","qbonus16","quc9gxe","q1ikaoep","qbonus15","q1gza05f","q1hho13r","qy0cukj","q19tzko5","q10jf89p","qbonus9","q11u255g","qbonus8","q1nhbzo5","q1d896et","q1iascuh","qida68b","qbclzvg","qf04d1s","qf041b2","q4e7jh8","qbonus1","qrvs2w6","q1rh6akg","q1510vtr","ql2pq6g","qtb6paw","qbonus2","qbonus11","qa12ugo","q1w0e67c","qv172q9","qmc0ito","qj59rdc","q1kfiigg","q1sm4qe5","q1yxuli","qpkbq8a","qxm67n3","qgzx69b","q3s2hdu","q3ldtlh"]);
 const MIG={"v2-49":"qc28eit","v2-50":"q8wsvgi","v2-46":"q3ldcb","v2-41":"q1vkx36u","v2-40":"quc9gxe","v2-42":"q1gza05f","v2-43":"q1hho13r","v2-44":"qy6eorp","v2-45":"qy0cukj","v2-23":"q19tzko5","v2-24":"q1hrd7j5","v2-25":"q10jf89p","v2-26":"q1ajxh4b","v2-27":"q11u255g","v2-3":"q1nhbzo5","v2-4":"q17s78fv","v2-5":"q11kjfwk","v2-0":"q1d896et","v2-1":"q1iascuh","v2-2":"qida68b","v2-36":"qbclzvg","v2-37":"qo0qlw5","v2-6":"qf04d1s","v2-7":"qf041b2","v2-8":"qeysihe","v2-9":"qagobon","v2-10":"qgcawkb","v2-11":"qdkq9g9","v2-12":"q4e7jh8","v2-13":"qrvs2w6","v2-14":"q1eqdp9f","v2-19":"q1rh6akg","v2-15":"q12wybtd","v2-16":"q1510vtr","v2-17":"ql2pq6g","v2-18":"qtb6paw","v2-29":"qa12ugo","v2-30":"q1w0e67c","v2-31":"qv172q9","v2-32":"q1tc4d6d","v2-33":"qmc0ito","v2-34":"qj59rdc","v2-35":"qugb1mv","v2-21":"q1kfiigg","v2-22":"q1vteb6f","v2-20":"q1sm4qe5","v2-38":"q1t0dwd0","v2-39":"q1yxuli","v2-28":"qpkbq8a","v2-47":"qxm67n3","v2-48":"qgzx69b"};
 const TIER={r:['Quasi certain · ★ cité par le prof','var(--r)'],o:['Très probable','var(--o)'],y:['Probable','var(--y)'],g:['Possible','var(--g)']};
 const KEY='gp-samedi-erreurs-v3';
@@ -200,16 +201,16 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(errs))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const byId=Object.fromEntries(Q.map(x=>[x.id,x]));
-let S={mode:'all',tier:'all',queue:[],i:0,score:0,done:false};
+let S={mode:'all',tier:'ess',queue:[],i:0,score:0,done:false};
 
 function badge(){const n=Object.keys(errs).length;document.getElementById('nb').textContent=n}
 function filters(){
-  const f=[['all','Tout ('+Q.length+')',''],...Object.entries(TIER).map(([k,v])=>[k,v[0]+' ('+Q.filter(x=>x.t===k).length+')',v[1]])];
+  const f=[['ess','Essentiel ('+Q.filter(x=>ESS.has(x.id)).length+')',''],['all','Tout ('+Q.length+')',''],...Object.entries(TIER).map(([k,v])=>[k,v[0]+' ('+Q.filter(x=>x.t===k).length+')',v[1]])];
   document.getElementById('filters').innerHTML=f.map(([k,l,c])=>`<button class="chip" data-t="${k}" aria-pressed="${S.tier===k&&S.mode==='all'}">${c?`<span class="dot" style="background:${c}"></span>`:''}${l}</button>`).join('');
 }
 function start(mode,tier){
   S.mode=mode;S.tier=tier||'all';
-  let pool=mode==='err'?Q.filter(x=>errs[x.id]):Q.filter(x=>S.tier==='all'||(S.tier==='p'?x.p:x.t===S.tier));
+  let pool=mode==='err'?Q.filter(x=>errs[x.id]):Q.filter(x=>S.tier==='all'||(S.tier==='ess'?ESS.has(x.id):S.tier==='p'?x.p:x.t===S.tier));
   S.queue=(mode==='err'?shuf(pool):pool).map(x=>x.id);S.i=0;S.score=0;S.done=false;
   filters();draw();
 }
@@ -268,7 +269,7 @@ function view(v){
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.v){view(t.dataset.v);return}
-  if(t.dataset.go){if(t.dataset.go==='samedi'&&S.mode==='err')start('all','all');view(t.dataset.go);return}
+  if(t.dataset.go){if(t.dataset.go==='samedi'&&S.mode==='err')start('all','ess');view(t.dataset.go);return}
   if(t.classList.contains('chip')){start('all',t.dataset.t);return}
   if(t.classList.contains('opt')){answer(+t.dataset.k);return}
   if(t.id==='nx'){S.i++;draw();window.scrollTo({top:0});return}
@@ -279,7 +280,7 @@ document.addEventListener('click',e=>{
   if(t.id==='clrY'){errs={};save();badge();drawErrs();return}
 });
 window.addEventListener('hashchange',()=>view(location.hash.slice(1)));
-badge();start('all','all');view(location.hash.slice(1));
+badge();start('all','ess');view(location.hash.slice(1));
 }
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
