@@ -639,7 +639,12 @@ function setDay(d){if(!DAYS[d])d='dimanche';DAY=d;Q=DAYS[d].Q;KEY=DAYS[d].key;by
   document.querySelectorAll('.paper[data-day],.vid[data-day]').forEach(p=>p.hidden=p.dataset.day!==d);
   document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});
   document.getElementById('rng').textContent=DAYS[d].rng;
-  badge();start('all')}
+  badge();if(!loadProg())start('all');else draw()}
+const PK=()=>'gp-'+DAY+'-progression-v1';
+function saveProg(){try{localStorage.setItem(PK(),JSON.stringify({mode:S.mode,queue:S.queue,i:S.i,score:S.score}))}catch(e){}}
+function loadProg(){try{const p=JSON.parse(localStorage.getItem(PK())||'null');
+  if(!p||!Array.isArray(p.queue)||!p.queue.length||!p.queue.every(id=>byId[id]))return false;
+  S.mode=p.mode==='err'?'err':'all';S.queue=p.queue;S.i=Math.min(Math.max(+p.i||0,0),p.queue.length);S.score=Math.max(+p.score||0,0);return true}catch(e){return false}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(errs))}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -648,7 +653,7 @@ const ICO={ok:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 let S={mode:'all',queue:[],i:0,score:0};
 
 function badge(){const b=document.getElementById('nb'),n=nErr();b.textContent=n||'';b.dataset.n=n}
-function start(mode){S.mode=mode;S.queue=(mode==='err'?shuf(Q.filter(x=>errs[x.id])):Q).map(x=>x.id);S.i=0;S.score=0;draw()}
+function start(mode){S.mode=mode;S.queue=shuf(mode==='err'?Q.filter(x=>errs[x.id]):Q).map(x=>x.id);S.i=0;S.score=0;saveProg();draw()}
 function draw(){
   document.body.classList.remove('answered');
   const box=document.getElementById('quiz');
@@ -675,6 +680,7 @@ function answer(k){
     <p><span class="lbl">Bonne réponse</span><b>${esc(good.t)}</b></p>
     <p><span class="lbl">Pourquoi</span>${esc(x.w)}</p></div>`}
   badge();
+  try{localStorage.setItem(PK(),JSON.stringify({mode:S.mode,queue:S.queue,i:S.i+1,score:S.score}))}catch(e){}
   document.getElementById('fb').innerHTML=h+`<div class="act"><div class="in"><button class="btn" id="nx">${S.i+1<S.queue.length?'Question suivante':'Voir mon résultat'}</button></div></div>`;
   document.body.classList.add('answered');
   document.getElementById('fb').scrollIntoView({behavior:'smooth',block:'start'});
@@ -699,7 +705,7 @@ function drawErrs(){
 }
 let CUR='fiche';
 function view(v){
-  if(!['fiche','qcm','erreurs'].includes(v))v='fiche';CUR=v;
+  if(!['fiche','qcm','erreurs'].includes(v))v='fiche';CUR=v;try{localStorage.setItem('gp-view',v)}catch(e){}
   for(const k of ['fiche','qcm','erreurs'])document.getElementById('v-'+k).hidden=k!==v;
   document.body.classList.toggle('inqcm',v==='qcm');
   document.querySelectorAll('.tabbar button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
@@ -712,7 +718,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.day){if(t.dataset.day!==DAY){setDay(t.dataset.day);view(CUR)}return}
   if(t.dataset.v){if(t.dataset.v==='qcm'&&S.mode==='err'&&!S.queue.length)start('all');view(t.dataset.v);return}
   if(t.classList.contains('opt')){answer(+t.dataset.k);return}
-  if(t.id==='nx'){S.i++;draw();window.scrollTo({top:0});return}
+  if(t.id==='nx'){S.i++;saveProg();draw();window.scrollTo({top:0});return}
   if(t.id==='again'){start(S.mode);return}
   if(t.id==='train'){start('err');view('qcm');return}
   if(t.id==='clr'){document.getElementById('ask').style.display='block';return}
@@ -720,8 +726,12 @@ document.addEventListener('click',e=>{
   if(t.id==='clrY'){errs={};save();badge();drawErrs();return}
 });
 function route(){const h=location.hash.slice(1).split('-');let d=h[0],v=h[1];
-  if(!DAYS[d]){v=h[0];let s=null;try{s=localStorage.getItem('gp-day')}catch(e){}d=DAYS[s]?s:'dimanche'}
+  if(!DAYS[d]){v=h[0];let s=null;try{s=localStorage.getItem('gp-day')}catch(e){}d=DAYS[s]?s:'dimanche';if(!v){try{v=localStorage.getItem('gp-view')}catch(e){}}}
   if(d!==DAY)setDay(d);view(v||'fiche')}
+document.querySelectorAll('.vid video').forEach(v=>{const k='gp-video-'+v.closest('.vid').dataset.day;let last=0;
+  v.addEventListener('loadedmetadata',()=>{try{const p=+localStorage.getItem(k)||0;if(p>3&&p<v.duration-5)v.currentTime=p}catch(e){}});
+  v.addEventListener('timeupdate',()=>{if(Math.abs(v.currentTime-last)>2){last=v.currentTime;try{localStorage.setItem(k,v.currentTime>v.duration-5?0:v.currentTime)}catch(e){}}});
+  v.addEventListener('pause',()=>{try{localStorage.setItem(k,v.currentTime)}catch(e){}})});
 window.addEventListener('hashchange',route);
 route();
 }
