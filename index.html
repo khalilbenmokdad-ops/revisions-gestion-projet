@@ -50,7 +50,24 @@ h1,h2,.disp{font-family:"Space Grotesk",Inter,sans-serif}
 </header>
 
 <style>
-.paper[hidden],.vid[hidden]{display:none}
+.paper[hidden],.vid[hidden],.seg[hidden]{display:none}
+.seg{display:flex;gap:4px;background:#e6eaf3;border-radius:12px;padding:4px;margin:0 0 12px}
+.seg button{flex:1;min-height:42px;border-radius:9px;font-weight:600;font-size:14.5px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(10,20,50,.12)}
+.story .sh{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:18px;margin:0 0 8px!important;color:#141821}
+.story .sh span{flex:none;width:28px;height:28px;border-radius:50%;background:#1240e0;color:#fff;display:grid;place-items:center;font-size:14px}
+.story .story-intro{background:#eef2ff;border-radius:14px;padding:14px 16px!important;margin:12px 0 4px;border:0}
+.story ol{margin:4px 0 0;padding-left:22px}.story ol li{margin:0 0 6px}
+.story .tb{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.story .tb th,.story .tb td{border:1px solid #d9deea;padding:5px 6px;text-align:left}
+.story .tb th{background:#f1f4fa;font-weight:600}
+.story .tb tr.crit td{background:#e9e9e9}
+.story .formula{font-size:17px;text-align:center;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c9d4ff;color:#1240e0;margin:8px 0}
+.story .case{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid #1a1a1a;border-radius:10px;overflow:hidden;max-width:360px;margin:6px 0 10px;text-align:center;font-weight:700;font-size:14px}
+.story .case div{padding:6px 4px;border-right:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a}
+.story .case div:nth-child(3n){border-right:0}.story .case div:nth-child(n+4){border-bottom:0}.story .case .n{font-weight:500}
+.story .recap{background:#e8f6ec;border-radius:14px;padding:14px 16px!important;border:0;margin-top:8px}
+.story .recap .sh span{background:#1e8449}
 .multi{margin:-6px 0 12px;font-size:13.5px;font-weight:600;color:var(--acc)}
 .opt.chk.sel{border-color:var(--acc);background:#eef2ff;box-shadow:inset 0 0 0 1px var(--acc)}.opt.chk.sel .k{background:var(--acc);color:#fff}
 .opt.miss{outline:2px dashed var(--ok);outline-offset:2px}
@@ -81,6 +98,7 @@ main{padding:20px 0 calc(110px + env(safe-area-inset-bottom))}
 <p class="lead"><span><b>Fiche de révision</b> · <span id="rng">11:35 → 21:48</span></span><span><span style="color:var(--r);font-weight:700">★</span> cité par le prof</span><span><i>italique</i> = explication</span></p>
 <div class="vid" data-day="samedi" hidden><p class="vlab"><b>Vidéo explicative</b> · 6 min 25 · avec les slides du cours</p><video controls preload="none" playsinline poster="poster-samedi.jpg" src="video-samedi.mp4"></video></div>
 <div class="vid" data-day="dimanche"><p class="vlab"><b>Vidéo explicative</b> · 4 min 20 · avec les slides du cours</p><video controls preload="none" playsinline poster="poster-dimanche.jpg" src="video-dimanche.mp4"></video></div>
+<div class="seg" data-day="samedi" hidden role="tablist"><button data-kind="fiche" aria-pressed="true">Fiche</button><button data-kind="histoire" aria-pressed="false">L'histoire</button></div>
 <div class="paper" data-day="samedi" hidden>
 
 <div class="blk" style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px">
@@ -217,6 +235,148 @@ main{padding:20px 0 calc(110px + env(safe-area-inset-bottom))}
 <li><b>Analyse de la mission (3:53)</b> : de l'action et de l'objet, décomposition ET / OU.</li>
 <li><b>Outils informatisés (3:35)</b> : facilitent GRANDEMENT le quotidien du chef de projet, mais ne le remplacent pas.</li>
 </ul>
+</div>
+</div>
+<div class="paper story" data-day="samedi" data-kind="histoire" hidden><div class="blk story-intro">
+<p><b>L'histoire :</b> l'agence web <b>WebStart</b> doit créer l'<b>appli de commande en ligne</b> de la pizzeria <b>Bella</b>. Dans l'équipe : <b>Sara</b> (cheffe de projet), <b>Tom</b> (développeur) et <b>Léa</b> (designer). On suit le projet du premier rendez-vous jusqu'à la livraison. Chaque <b>mot en gras</b> est une notion du cours.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>1</span>La pizzeria passe commande</p>
+<p>Le patron de Bella veut que ses clients puissent commander sur leur téléphone. Il a <b>20'000 CHF</b> et veut l'appli <b>avant le 30 juin</b>.</p>
+<p>C'est bien un <b>projet</b> : un <b>ensemble finalisé d'activités</b> pour répondre à un <b>besoin défini</b> (commander en ligne), dans des <b>délais fixés</b> (30 juin) et un <b>budget alloué</b> (20'000 CHF).</p>
+<ul>
+<li><b>Action temporaire</b> : ça commence le 1er juin et ça s'arrête à la livraison.</li>
+<li><b>Objectif</b> : une appli de commande qui marche.</li>
+<li><b>Ressources identifiées et limitées</b> : Sara, Tom, Léa et 20'000 CHF, pas plus.</li>
+<li><b>Innovant et unique</b> : WebStart n'a jamais fait cette appli-là pour Bella.</li>
+</ul>
+<p>La date du 30 juin est imposée par le client : la durée est une <b>contrainte externe absolue</b>, ici une contrainte <b>« fixe »</b>.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>2</span>Sara vérifie les 5 aspects</p>
+<p>Avant de dire oui, Sara passe en revue les <b>5 aspects du projet</b> :</p>
+<ul>
+<li><b>Fonctionnel</b> : l'appli doit permettre de choisir ses pizzas et de payer → <i>répondre au besoin</i>.</li>
+<li><b>Technique</b> : Bella impose son serveur actuel → <i>respecter les spécifications et contraintes</i>.</li>
+<li><b>Organisationnel</b> : une réunion chaque lundi avec le patron → <i>respecter un mode de fonctionnement</i>.</li>
+<li><b>Délais</b> : livrer avant le 30 juin → <i>respecter les échéances</i>.</li>
+<li><b>Coûts</b> : ne pas dépasser 20'000 CHF → <i>respecter le budget</i>.</li>
+</ul>
+<p class="x">→ Si l'appli est livrée le 15 juillet, c'est l'aspect délais qui n'est pas respecté. Si elle coûte 25'000 CHF, c'est l'aspect coûts.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>3</span>Elle écrit un objectif SMART</p>
+<p>« Faire une super appli » ne veut rien dire. Sara écrit : <b>« Permettre de commander et payer en ligne, avec 50 commandes par jour possibles, d'ici le 30 juin, avec l'équipe actuelle. »</b></p>
+<ul>
+<li><b>S</b>pécifique : commander et payer en ligne.</li>
+<li><b>M</b>esurable : 50 commandes par jour.</li>
+<li><b>A</b>tteignable : l'équipe sait faire ce type d'appli.</li>
+<li><b>R</b>éaliste (dans le respect des ressources) : avec l'équipe actuelle.</li>
+<li><b>T</b>emporel : d'ici le 30 juin.</li>
+</ul>
+</div>
+
+<div class="blk">
+<p class="sh"><span>4</span>Planifier, c'est connaître à l'avance</p>
+<p>Sara sait qu'elle doit <b>planifier</b>, c'est-à-dire <b>connaître à l'avance</b> ce qui va se passer. Le patron demande : « Et si on finissait en 10 jours au lieu de 14 ? » Sara répond : il faudrait un développeur en plus, donc plus d'argent.</p>
+<p class="x">→ C'est l'<b>interdépendance ressources, temps, coûts</b> : si l'un change, les autres bougent.</p>
+<p>Les <b>techniques de planification</b> servent : <b>avant</b> le projet à l'<b>évaluer</b> · <b>pendant</b> à le <b>piloter</b> et conseiller sur les décisions · <b>après</b> à <b>expliquer les écarts</b>. Sara utilise un <b>outil informatisé</b> (un logiciel de planning) : il lui <b>facilite grandement</b> le travail, mais <b>ne la remplace pas</b>.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>5</span>Le projet suit 4 étapes</p>
+<ol>
+<li><b>Conception</b> : Sara définit les objectifs, le budget, les ressources, les contraintes et apprécie la rentabilité. → <b>Contrôle</b> : le patron valide.</li>
+<li><b>Planification</b> : elle met en place la structure (les tâches, qui fait quoi, le planning). → <b>Contrôle</b>.</li>
+<li><b>Réalisation</b> : l'équipe fait les tâches, résout les problèmes, Sara pilote les coûts et les ressources. → <b>Contrôle</b>.</li>
+<li><b>Clôture</b> : on analyse les résultats, on capitalise le savoir-faire (« la prochaine appli de pizzeria ira plus vite ») et on réaffecte l'équipe sur d'autres projets. → <b>Contrôle</b>.</li>
+</ol>
+<p class="x">→ Un contrôle après <b>chaque</b> étape, pas seulement à la fin.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>6</span>Le tableau des opérations</p>
+<p>Sara découpe le projet en <b>activités</b> (l'<b>accomplissement effectif d'une tâche</b>, qui consomme du temps et des ressources). Certaines ne peuvent commencer qu'après d'autres : ce sont les <b>opérations précédentes</b>, liées par une <b>dépendance fonctionnelle, donc obligatoire</b> (on ne code pas le panier sans base de données).</p>
+<table class="tb">
+<tr><th>ID</th><th>Opération</th><th>Durée</th><th>Responsable</th><th>Op. préc.</th></tr>
+<tr><td>A</td><td>Recueillir les besoins</td><td>2 j</td><td>Sara</td><td>–</td></tr>
+<tr><td>B</td><td>Dessiner la maquette</td><td>3 j</td><td>Léa</td><td>A</td></tr>
+<tr><td>C</td><td>Créer la base de données</td><td>4 j</td><td>Tom</td><td>A</td></tr>
+<tr><td>D</td><td>Coder le panier</td><td>6 j</td><td>Tom</td><td>B, C</td></tr>
+<tr><td>F</td><td>Rédiger la notice</td><td>1 j</td><td>Sara</td><td>B</td></tr>
+<tr><td>E</td><td>Tester l'appli</td><td>2 j</td><td>Léa</td><td>D, F</td></tr>
+</table>
+<p class="x">→ Les 5 colonnes du cours : ID, opération, durée, responsable, opérations précédentes.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>7</span>D'où vient « Coder le panier : 6 jours » ?</p>
+<p>Pour estimer, Sara s'appuie sur l'<b>expérience</b> (la sienne, celle de Tom), sur des <b>projets similaires</b> et parfois sur un <b>conseil externe</b>. Tom donne <b>3 temps</b> :</p>
+<ul>
+<li><b>a optimiste</b> = 3 jours (temps minimal, tout se passe au mieux)</li>
+<li><b>m probable</b> = 5 jours (le plus fréquent, tout se passe normalement)</li>
+<li><b>b pessimiste</b> = 13 jours (temps maximal, tout au plus mal, sauf catastrophe)</li>
+</ul>
+<div class="formula">Te = (a + 4m + b) / 6 = (3 + 20 + 13) / 6 = <b>6 jours</b></div>
+<p class="x">→ m compte 4 fois. Le b de 13 jours « tire » un peu la moyenne vers le haut : 6 au lieu de 5.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>8</span>Le réseau d'activité</p>
+<p>Sara dessine une <b>case</b> par tâche (jour 0 = début du projet) :</p>
+<div class="case"><div>DDTO</div><div class="n">Désignation</div><div>DFTO</div><div>DDTA</div><div class="n">Durée</div><div>DFTA</div></div>
+<p><b>Au plus tôt</b> (on part du début) : A finit au jour 2. B (3 j) finit au jour 5, C (4 j) au jour 6. D attend B <b>et</b> C, donc commence au jour <b>6</b> (la date la plus grande) et finit au jour 12. E finit au jour <b>14</b> : le projet dure 14 jours.</p>
+<p>Exemple pour D : <b>DFTO = DDTO + durée</b> = 6 + 6 = 12.</p>
+<p><b>Au plus tard</b> (on part de la fin) : E doit commencer au plus tard au jour 12, D au jour 6, C au jour 2, B au jour 3, F au jour 11.</p>
+<table class="tb">
+<tr><th>Tâche</th><th>DDTO</th><th>DDTA</th><th>Marge totale</th><th>Marge libre</th></tr>
+<tr class="crit"><td>A</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>B</td><td>2</td><td>3</td><td>1 j</td><td>0 j</td></tr>
+<tr class="crit"><td>C</td><td>2</td><td>2</td><td>0</td><td>0</td></tr>
+<tr class="crit"><td>D</td><td>6</td><td>6</td><td>0</td><td>0</td></tr>
+<tr><td>F</td><td>5</td><td>11</td><td>6 j</td><td>6 j</td></tr>
+<tr class="crit"><td>E</td><td>12</td><td>12</td><td>0</td><td>0</td></tr>
+</table>
+<ul>
+<li><b>Chemin critique</b> (cases grises) = <b>A → C → D → E</b> : aucune marge. Si Tom prend 1 jour de retard sur la base de données, <b>toute l'appli</b> est livrée 1 jour plus tard.</li>
+<li><b>Marge totale</b> de B = 1 jour : Léa peut avoir 1 jour de retard <b>sans décaler la fin du projet</b>.</li>
+<li><b>Marge libre</b> de B = 0 jour : mais si elle a du retard, <b>la tâche suivante</b> (F, la notice) est décalée.</li>
+</ul>
+<p class="x">→ Marge totale = DDTA − DDTO. Marge libre = début au plus tôt de la tâche suivante − DFTO.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>9</span>Un jalon : la maquette validée</p>
+<p>Quand Léa termine la maquette (jour 5), le patron de Bella doit dire oui ou non. C'est un <b>jalon</b> (ou <b>événement</b>) : une <b>étape marquante</b> qui marque la fin de B. Il a une <b>durée nulle</b> et des <b>ressources nulles</b>. C'est le <b>Go / No Go</b> : feu vert, on continue, feu rouge, on corrige la maquette.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>10</span>Les 3 diagrammes de Gantt</p>
+<ul>
+<li><b>Gantt par activités</b> : une barre par tâche sur le calendrier (A jours 0–2, C jours 2–6, D jours 6–12…), avec le chemin critique et le jalon.</li>
+<li><b>Gantt par ressources nécessaires</b> : <i>quand avons-nous besoin de qui ?</i> → Tom des jours 2 à 12, Léa des jours 2 à 5 puis 12 à 14.</li>
+<li><b>Gantt par ressources disponibles</b> : <i>qui est disponible, et quand ?</i> → il montre les indisponibilités humaines et matérielles. Il est <b>unique pour toute l'agence</b> : WebStart a d'autres projets en même temps.</li>
+</ul>
+<p>Sur ce Gantt unique, Sara voit que <b>Léa est déjà prise sur un autre projet le jour 12</b>, quand les tests doivent commencer. Sans ce planning commun, Léa aurait été prévue deux fois ! Solution : Sara fait les tests elle-même.</p>
+<p><b>Au plus tôt</b>, chaque barre est placée dès que possible. <b>Au plus tard</b>, chaque barre est placée au dernier moment, sans retarder la fin. La notice (F) peut se faire du jour 5 au jour 11 : c'est sa marge.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>11</span>Les retards : A, B ou C ?</p>
+<ul>
+<li><b>En A (au début), c'est « pro »</b> : dès le jour 2, Sara voit que la base de données sera plus longue que prévu. Elle a le temps d'<b>analyser et de choisir les options</b> : réorganiser, réunir des ressources.</li>
+<li><b>En B (au milieu), c'est bien</b> : au jour 8, le panier a 2 jours de retard. Sara comprend la cause, décide d'un remède, informe l'équipe et le patron, trouve une aide et modifie le planning <b>sans tarder</b> → <b>décision et action</b>.</li>
+<li><b>En C (près de la fin), c'est mauvais</b> : au jour 13, les tests révèlent un gros bug. Il est trop tard pour trouver des ressources, on ne peut que <b>constater</b>.</li>
+</ul>
+<p class="x">→ Plus le retard est repéré tôt, plus Sara a de choix.</p>
+</div>
+
+<div class="blk recap">
+<p class="sh"><span>✓</span>Le fil de l'histoire en une phrase</p>
+<p>Bella a un <b>besoin</b> → WebStart lance un <b>projet</b> → Sara vérifie les <b>5 aspects</b> et écrit un objectif <b>SMART</b> → elle <b>planifie</b> en <b>4 étapes</b> → elle liste les <b>opérations</b>, estime les durées avec <b>a, m, b</b> → elle trouve le <b>chemin critique</b> et les <b>marges</b> dans le <b>réseau</b> → elle pose un <b>jalon</b> → elle fait les <b>3 Gantt</b> → elle repère les <b>retards</b> le plus tôt possible.</p>
 </div>
 </div>
 <div class="paper" data-day="dimanche"><div class="blk" style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px">
@@ -649,10 +809,15 @@ function setDay(d){if(!DAYS[d])d='dimanche';DAY=d;Q=DAYS[d].Q;KEY=DAYS[d].key;by
   try{errs=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){errs={}}
   try{localStorage.setItem('gp-day',d)}catch(e){}
   document.querySelectorAll('.days button[data-day]').forEach(b=>b.setAttribute('aria-current',b.dataset.day===d));
-  document.querySelectorAll('.paper[data-day],.vid[data-day]').forEach(p=>p.hidden=p.dataset.day!==d);
+  document.querySelectorAll('.vid[data-day],.seg[data-day]').forEach(p=>p.hidden=p.dataset.day!==d);
+  showKind();
   document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});
   document.getElementById('rng').textContent=DAYS[d].rng;
   badge();if(!loadProg())start('all');else draw()}
+let KIND={};try{KIND=JSON.parse(localStorage.getItem('gp-kind')||'{}')||{}}catch(e){}
+function showKind(){const k=KIND[DAY]||'fiche';
+  document.querySelectorAll('.paper[data-day]').forEach(p=>p.hidden=!(p.dataset.day===DAY&&(p.dataset.kind||'fiche')===k));
+  document.querySelectorAll('.seg[data-day="'+DAY+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===k))}
 const PK=()=>'gp-'+DAY+'-progression-v1';
 function saveProg(){if(S.mode!=='all')return;try{localStorage.setItem(PK(),JSON.stringify({mode:S.mode,queue:S.queue,i:S.i,score:S.score}))}catch(e){}}
 function loadProg(){try{const p=JSON.parse(localStorage.getItem(PK())||'null');
@@ -747,6 +912,7 @@ function view(v){
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.kind&&t.closest('.seg')){KIND[DAY]=t.dataset.kind;try{localStorage.setItem('gp-kind',JSON.stringify(KIND))}catch(e){}showKind();return}
   if(t.dataset.day){if(t.dataset.day!==DAY){setDay(t.dataset.day);view(CUR)}return}
   if(t.dataset.v){if(t.dataset.v==='qcm'&&S.mode==='err'&&(!S.queue.length||S.i>=S.queue.length)){if(!loadProg())start('all');else draw()}view(t.dataset.v);return}
   if(t.classList.contains('opt')){if(S.multi){t.classList.toggle('sel');const v=document.getElementById('val');if(v)v.disabled=!document.querySelector('.opt.sel');return}answer(+t.dataset.k);return}
