@@ -43,8 +43,8 @@ h1,h2,.disp{font-family:"Space Grotesk",Inter,sans-serif}
 <div class="row1"><h1>Gestion de projet</h1><span class="sub">Piloter un projet · ESIG</span></div>
 <div class="days" role="tablist">
 <button data-day="samedi" aria-current="false">Samedi<small>0:00 → 11:35</small></button>
-<button data-day="dimanche" aria-current="true">Dimanche<small>11:35 → 21:48</small></button>
-<button disabled>Lundi<small>bientôt</small></button>
+<button data-day="dimanche" aria-current="false">Dimanche<small>11:35 → 21:48</small></button>
+<button data-day="lundi" aria-current="true">Lundi<small>22:00 → 28:40</small></button>
 </div>
 </div>
 </header>
@@ -741,6 +741,310 @@ main{padding:20px 0 calc(110px + env(safe-area-inset-bottom))}
 <p>Sara fait le <b>budget</b> (<b>investissements</b> au coût réel, <b>ressources</b> au coût standard, placés sur les <b>activités</b>) → elle multiplie par <b>π</b> → elle suit les heures avec le <b>CRA</b> et les <b>courbes</b> → elle sait qui est <b>MOA</b> et <b>MOE</b> → la version 1 en <b>Waterfall</b> bloque les changements → la version 2 passe en <b>Scrum</b> : <b>sprints timeboxés</b>, développement <b>vertical</b>, produit <b>terminé</b> à chaque sprint, avec un <b>Product Owner</b>, un <b>Scrum Master</b> et une <b>équipe</b>.</p>
 </div>
 </div>
+<div class="vid" data-day="lundi" hidden><p class="vlab"><b>Vidéo explicative</b> · 2 min 20 · avec les slides du cours</p><video controls preload="none" playsinline poster="poster-lundi.jpg" src="video-lundi.mp4"></video></div>
+<div class="seg" data-day="lundi" role="tablist" hidden><button data-kind="fiche" aria-pressed="true">Fiche</button><button data-kind="histoire" aria-pressed="false">L'histoire</button></div>
+<div class="paper" data-day="lundi" hidden><div class="blk" style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #C0392B; flex-shrink: 0"></span>
+<span style="font-weight: 800; color: #A32D20; letter-spacing: 0.4px">QUASI CERTAIN</span>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> User Story (22:02–22:10)</b> : les User Stories sont simplement <b>les fonctionnalités</b>, décrites en utilisant au maximum <b>la terminologie et le vocabulaire métier du client</b>.</p>
+<p>Une User Story contient :</p>
+<ul>
+<li>un <b>identifiant unique</b> dans le Product Backlog</li>
+<li>un <b>nom qui décrit clairement</b> la fonctionnalité attendue par le client (ex : « introduction/modification de la note d'un étudiant ESIG à un examen donné »). Tous les membres de l'équipe et le Product Owner doivent comprendre de quelle fonction il s'agit.</li>
+<li>une <b>importance</b> = la priorité des Stories. <b>Attention : la priorité d'une Story peut être changée en cours de réalisation du projet.</b></li>
+<li>une <b>estimation</b> de la quantité de travail nécessaire pour développer, tester et valider cette fonctionnalité</li>
+<li>une <b>validation du livrable</b> = un test relativement simple (ex : pour un examen déjà créé, on peut introduire une note par étudiant et la modifier, la base de données garde la note). C'est le test de validation de la Story.</li>
+</ul>
+<p>Forme d'une User Story (exemples du cours) : <b>« En tant que</b> [qui], <b>je veux</b> [quoi], <b>afin de</b> [pourquoi] » → ex : « En tant qu'acheteur, je veux placer un livre dans mon panier ».</p>
+<p class="x">→ Indice du prof : la slide « En tant que… » (colonnes « As a / I want to / so that » du tableau d'exemple, 23:02).</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Product Backlog (22:38)</b></p>
+<ul>
+<li><b>point d'entrée unique par produit !!!</b></li>
+<li>liste <b>ordonnée</b> des éléments constitutifs du produit</li>
+<li>contient des éléments <b>priorisés</b> (User Stories, Use cases…)</li>
+<li>il <b>évolue tout au long de la vie du produit</b></li>
+<li>il centralise la liste de ce qui peut être fait par l'équipe, <b>par ordre de priorité</b></li>
+</ul>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> La priorité des éléments est définie par (22:54)</b> :</p>
+<ul>
+<li>✓ la <b>valeur métier</b></li>
+<li>✓ l'<b>effort de réalisation</b></li>
+<li>✓ le <b>risque</b></li>
+<li>✓ la <b>connaissance technique</b></li>
+</ul>
+<p class="x">→ Indice du prof : la slide avec les cases cochées. Les 4 critères sont à connaître.</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Le Sprint (23:28)</b> se compose de :</p>
+<ul>
+<li>une <b>durée non extensible et courte</b></li>
+<li>une <b>équipe pluridisciplinaire</b></li>
+<li>une <b>auto-organisation</b></li>
+<li>un <b>objectif clair, stable et limité</b></li>
+<li>un <b>Sprint Planning</b> (en 2 parties)</li>
+<li>un <b>Sprint Backlog</b></li>
+<li>un <b>Daily Scrum</b> quotidien très court</li>
+<li>un <b>Sprint Burndown Chart</b></li>
+<li>une <b>Sprint Review</b></li>
+</ul>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Une durée non extensible et courte (23:50)</b></p>
+<ul>
+<li>le sprint <b>garde toujours sa date finale, réussi ou non</b></li>
+<li><b>2 semaines en général (4 maximum)</b></li>
+<li>le <b>RAF (reste à faire) retourne dans le BACKLOG</b></li>
+</ul>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Un objectif clair, stable et limité (24:38)</b></p>
+<ul>
+<li>le livrable est clair !</li>
+<li><b>il ne change pas pendant un sprint</b></li>
+<li><b>il n'y a pas d'élément à rajouter</b></li>
+<li>il est <b>décidé en commun</b> pour être réalisable dans le délai</li>
+</ul>
+<p class="x">→ Indice du prof : « ne change pas pendant un sprint ».</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Sprint Planning (24:49–25:23)</b> : <b>2 heures maximum !!</b></p>
+<ul>
+<li>le Product Owner et l'équipe <b>analysent les éléments de forte priorité</b> du Product Backlog désirés par le Product Owner</li>
+<li>ils discutent des objectifs et du contexte de ces éléments, pour que l'équipe comprenne la pensée du Product Owner</li>
+<li>échafauder le <b>but du Sprint</b> (en une phrase résumant l'objectif du Sprint)</li>
+<li>permettre une flexibilité sur le périmètre que l'équipe peut livrer dans la durée du sprint ; retirer certains éléments demandés (limite de temps)</li>
+<li>définir la taille idéale des éléments à sélectionner pour un Sprint</li>
+<li><b>arriver à les définir suffisamment petits afin de pouvoir être réalisés en moins de temps que la durée complète du Sprint</b></li>
+<li>décider <b>comment</b> implémenter les éléments que l'équipe a choisi de faire</li>
+<li><b>décider de la quantité de travail à réaliser</b> (et ne pas dépendre de la quantité de travail dictée par le Product Owner)</li>
+<li>estimer le temps que chaque membre peut <b>effectivement</b> dédier aux tâches du Sprint (tenir compte de la réalité : pauses café, mails, autres tâches, facebook…)</li>
+<li>déterminer le nombre d'éléments du Product Backlog réalisables dans le sprint et <b>comment</b> les faire</li>
+<li>créer une liste de tâches du sprint nommée <b>SPRINT BACKLOG</b></li>
+</ul>
+<p class="x">→ Indice du prof : le point 2 de la slide 41 (en gras ci-dessus : des éléments assez petits pour tenir dans le sprint).</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Un Daily Scrum (26:18–26:52)</b></p>
+<ul>
+<li><b>15 minutes maximum</b>, chaque jour <b>à la même heure</b></li>
+<li>suivi et coordination entre les membres de l'équipe</li>
+<li>réunit <b>l'ensemble de l'équipe et le ScrumMaster</b></li>
+<li><b>on évite la présence de managers</b>, inhibants…</li>
+<li>tout le monde <b>reste debout</b> (team-building, et booste le groupe)</li>
+<li>synchronisation des travaux · échange sur les problèmes rencontrés et sur les problèmes à venir</li>
+</ul>
+<p><b>Chaque membre explique brièvement :</b> ce qu'il a fait depuis la dernière réunion · ce qu'il fera d'ici le prochain Daily Scrum · ce qu'il a rencontré comme souci ou risque de rencontrer.</p>
+<ul>
+<li>ce n'est <b>PAS un compte-rendu</b> genre GREP</li>
+<li><b>on n'approfondit pas les problèmes</b> (ça se fait après)</li>
+<li>les problèmes rencontrés sont notés, comme l'avance sur le Sprint Backlog et le Sprint Burndown Chart</li>
+<li>le ScrumMaster apporte son aide (brièvement)</li>
+</ul>
+<p class="x">→ Indice du prof : pas de hiérarchie (pas de managers) ; on parle des problèmes, pas forcément des solutions.</p>
+</div>
+
+<div class="blk">
+<p><b><span class="st">★</span> Un Sprint Burndown Chart (27:05–27:44)</b> (en France : <b>graphe de combustion</b>)</p>
+<ul>
+<li>tenu <b>quotidiennement</b> par un membre</li>
+<li>tracé de préférence <b>à la main</b> sur un tableau visible plutôt qu'avec Excel (paperboard, whitepaper, brownpaper)</li>
+<li>montre surtout <b>ce qu'il reste à faire</b> (plutôt que ce qui a été fait)</li>
+<li>indique à tous <b>la distance par rapport au but</b></li>
+<li>le graphique compare le <b>PRÉVU</b> et le <b>RÉALISÉ</b>, jour après jour, jusqu'à 0</li>
+<li>le Sprint Backlog est évidemment tenu à jour</li>
+</ul>
+</div>
+
+<div class="blk" style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #E67E22; flex-shrink: 0"></span>
+<span style="font-weight: 800; color: #A8530A; letter-spacing: 0.4px">TRÈS PROBABLE</span>
+</div>
+
+<div class="blk">
+<p><b>Une Sprint Review (27:54)</b></p>
+<ul>
+<li>sert à l'<b>examen du livrable</b> rendu à la fin du Sprint</li>
+<li>réunit toute l'équipe avec le ScrumMaster et le Product Owner (ce dernier peut y convier qui il veut en plus)</li>
+<li>ce n'est <b>PAS une présentation PPT</b>, ni un scénario préparé</li>
+<li>le Product Owner (et les utilisateurs) <b>essaient le livrable</b> (généralement sur une « sandbox »)</li>
+<li>c'est une <b>démonstration interactive</b></li>
+<li>on doit privilégier l'<b>adéquation du livrable</b></li>
+</ul>
+</div>
+
+<div class="blk">
+<p><b>Une équipe pluridisciplinaire (24:02–24:15)</b></p>
+<ul>
+<li>mettre en avant l'<b>autonomie</b></li>
+<li>éviter les rôles spécialisés → <b>multifonctionnel</b>, pas de « ressource vitale » (pas de titre de spécialiste : pas d'analyste fonctionnel, pas de DBA, pas d'architecte, pas de team leader…)</li>
+<li>faire preuve de capacité diverse d'apprentissage (chacun a des atouts, mais continue de progresser sur d'autres spécialités)</li>
+<li>les membres doivent pouvoir prendre en charge des tâches dans des domaines moins familiers</li>
+<li><b>aller là où le travail se trouve</b> sans attendre le « meilleur du domaine »</li>
+</ul>
+</div>
+
+<div class="blk">
+<p><b>Une auto-organisation (24:26)</b></p>
+<ul>
+<li>« auto-organisée » (<b>autogérée</b>)</li>
+<li>grand degré d'autonomie et de responsabilité</li>
+<li><b>l'équipe décide des éléments à implémenter dans un Sprint</b></li>
+<li>chaque personne dans l'équipe est simplement qualifiée de <b>membre</b></li>
+</ul>
+</div>
+
+<div class="blk">
+<p><b>Le Sprint Backlog (25:36–25:56)</b> : la <b>liste évaluée des tâches du Sprint</b>.</p>
+<ul>
+<li>tableau en colonnes : élément du Product Backlog → tâches → tâches commencées → terminées (Done)</li>
+<li>le plus souvent fait avec des <b>post-it sur un tableau visible de tous en permanence</b></li>
+<li>pour chaque élément (ex : « En tant qu'acheteur, je veux placer un livre dans mon panier ») : les tâches du sprint, le <b>volontaire</b>, l'<b>effort initial estimé</b>, puis les nouvelles estimations (nombre de jours restants)</li>
+</ul>
+</div>
+
+<div class="blk" style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #E2B007; flex-shrink: 0"></span>
+<span style="font-weight: 800; color: #806000; letter-spacing: 0.4px">PROBABLE</span>
+</div>
+
+<div class="blk">
+<p><b>Exemple de Product Backlog (23:02)</b> : un tableau avec les colonnes ID · Theme · As a/an · I want to · so that · Notes · Priority · Status.</p>
+<p class="x">→ « As a / I want to / so that » = « En tant que / je veux / afin de ».</p>
+</div>
+
+<div class="blk">
+<p><b>Les outils (22:00)</b> : titre de cette partie, avec le schéma du cycle (Product Backlog → Sprint Backlog → Sprint de « 30 days » avec un Daily Scrum toutes les « 24 hours » → « Working increment of the product »).</p>
+</div>
+
+<div class="blk" style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #2E7D32; flex-shrink: 0"></span>
+<span style="font-weight: 800; color: #2E7D32; letter-spacing: 0.4px">POSSIBLE</span>
+</div>
+
+<div class="blk">
+<p><b>Sprint Retrospective</b> : <b>il n'y a pas de slide</b> sur la rétrospective dans cette partie. Elle apparaît seulement comme dernière étape du cycle Scrum (graphique, 18:55).</p>
+<p class="x">→ À connaître seulement comme étape du cycle : après la Sprint Review et le produit livré.</p>
+</div>
+
+<div class="blk">
+<p><b>Fin du cours (28:17)</b> : « À vous de le mettre en pratique… »</p>
+</div>
+</div>
+<div class="paper story" data-day="lundi" data-kind="histoire" hidden><div class="blk story-intro">
+<p><b>La fin de l'histoire :</b> WebStart développe la version 2 de l'appli de la pizzeria <b>Bella</b> en <b>Scrum</b>. Le patron de Bella est le <b>Product Owner</b>, <b>Karim</b> le <b>Scrum Master</b>, <b>Tom</b> et <b>Léa</b> sont les <b>membres</b> de l'équipe. On suit <b>un sprint complet</b>, de la liste des envies du patron jusqu'à la démonstration finale. Chaque <b>mot en gras</b> est une notion du cours.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>1</span>Le patron écrit ses User Stories</p>
+<p>Le patron décrit ce qu'il veut avec <b>ses propres mots</b>, ceux de son métier de pizzaïolo, pas avec du jargon informatique. Les <b>User Stories</b>, ce sont simplement <b>les fonctionnalités</b>, décrites avec <b>le vocabulaire métier du client</b>.</p>
+<p>Exemple : <b>« En tant que client, je veux choisir la taille de ma pizza, afin de payer le bon prix. »</b> (« En tant que… je veux… afin de… »)</p>
+<p>Chaque Story a :</p>
+<ul>
+<li>un <b>identifiant unique</b> : US-07 ;</li>
+<li>un <b>nom clair</b> : « Choisir la taille de la pizza », que toute l'équipe et le patron comprennent ;</li>
+<li>une <b>importance</b> (sa priorité), qui <b>peut changer en cours de projet</b> ;</li>
+<li>une <b>estimation</b> du travail pour la développer, la tester et la valider ;</li>
+<li>une <b>validation</b> : un test simple. « Je choisis une grande pizza, le prix passe de 15 à 19 CHF. »</li>
+</ul>
+</div>
+
+<div class="blk">
+<p class="sh"><span>2</span>Tout va dans le Product Backlog</p>
+<p>Toutes les Stories vont dans <b>un seul endroit</b> : le <b>Product Backlog</b>. C'est le <b>point d'entrée unique</b> du produit, une <b>liste ordonnée par priorité</b> de tout ce que l'appli doit faire. Elle <b>évolue tout au long de la vie</b> de l'appli : le patron peut ajouter « offrir une boisson aux fidèles » un mois plus tard.</p>
+<p>Pour classer les Stories, on regarde <b>4 critères</b> :</p>
+<ul>
+<li>✓ la <b>valeur métier</b> : « payer en ligne » rapporte plus que « changer la couleur des boutons » ;</li>
+<li>✓ l'<b>effort de réalisation</b> : combien de travail ça demande ;</li>
+<li>✓ le <b>risque</b> : le paiement est risqué, mieux vaut le faire tôt ;</li>
+<li>✓ la <b>connaissance technique</b> : est-ce que l'équipe sait déjà le faire ?</li>
+</ul>
+</div>
+
+<div class="blk">
+<p class="sh"><span>3</span>Le Sprint Planning (2 heures maximum)</p>
+<p>Lundi matin, le sprint commence par le <b>Sprint Planning</b>, <b>2 heures maximum</b>. Le patron et l'équipe regardent les Stories <b>les plus prioritaires</b>. Le patron explique ce qu'il a en tête, pour que l'équipe comprenne sa pensée.</p>
+<ul>
+<li>Ils écrivent le <b>but du sprint</b> en une phrase : « À la fin du sprint, un client peut commander et payer une pizza. »</li>
+<li>Ils découpent les Stories <b>assez petites</b> pour être finies <b>en moins de temps que le sprint</b>.</li>
+<li>C'est <b>l'équipe qui décide combien de travail</b> elle prend, pas le patron.</li>
+<li>Tom et Léa estiment leur temps <b>réellement disponible</b>, en comptant les pauses café, les mails, les autres tâches.</li>
+<li>Ils retirent « offrir une boisson », il n'y a pas le temps (<b>limite de temps</b>).</li>
+<li>Ils créent la liste des tâches du sprint : le <b>Sprint Backlog</b>.</li>
+</ul>
+</div>
+
+<div class="blk">
+<p class="sh"><span>4</span>Les règles du sprint</p>
+<ul>
+<li><b>Durée non extensible et courte</b> : <b>2 semaines</b> (4 maximum). Le sprint garde <b>toujours sa date de fin</b>, réussi ou non.</li>
+<li><b>Objectif clair, stable et limité</b> : le mercredi, le patron veut ajouter « les promos du mardi ». Karim lui répond non : l'objectif <b>ne change pas pendant un sprint</b>, on n'ajoute rien. La Story ira dans le Product Backlog pour un prochain sprint.</li>
+<li><b>Équipe pluridisciplinaire</b> : pas de « ressource vitale ». Si Léa est absente, Tom avance sur le design, même si ce n'est pas sa spécialité. Il <b>va là où est le travail</b>, sans attendre le « meilleur du domaine ».</li>
+<li><b>Auto-organisation</b> : l'équipe est <b>autogérée</b>, c'est elle qui décide quelles Stories elle fait dans le sprint. Pas de chef ni de titre : Tom et Léa sont simplement des <b>membres</b>.</li>
+</ul>
+</div>
+
+<div class="blk">
+<p class="sh"><span>5</span>Le tableau du Sprint Backlog</p>
+<p>Sur le mur, un tableau avec des <b>post-it</b>, <b>visible de tous en permanence</b> : la <b>liste évaluée des tâches du sprint</b>.</p>
+<table class="tb">
+<tr><th>Story</th><th>Tâche</th><th>Volontaire</th><th>Effort initial</th></tr>
+<tr><td rowspan="3">Choisir la taille</td><td>Modifier la base de données</td><td>Tom</td><td>2 j</td></tr>
+<tr><td>Créer la page (design)</td><td>Léa</td><td>3 j</td></tr>
+<tr><td>Écrire les tests</td><td>Tom</td><td>2 j</td></tr>
+</table>
+<p>Les post-it passent de colonne en colonne : <b>à faire → commencé → terminé (Done)</b>. Chaque jour, on met à jour les jours restants.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>6</span>Chaque matin : le Daily Scrum</p>
+<p>9 h 00, <b>chaque jour à la même heure</b>, <b>15 minutes maximum</b>, <b>tout le monde debout</b>. Il y a <b>l'équipe et Karim</b>. <b>Pas de manager</b> : le patron de WebStart ne vient pas, pour que personne ne se sente surveillé.</p>
+<p>Chacun dit brièvement :</p>
+<ul>
+<li>Tom : « Hier, j'ai fini la base de données. »</li>
+<li>« Aujourd'hui, je fais les tests. »</li>
+<li>« Souci : le serveur de paiement répond lentement. »</li>
+</ul>
+<p>On <b>n'approfondit pas</b> le problème du serveur pendant le Daily : on le <b>note</b>, et on en parle <b>après</b>. Karim aide brièvement. Ce n'est <b>pas un compte-rendu</b> genre GREP.</p>
+<p class="x">→ Au Daily, on dit les problèmes, pas forcément les solutions.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>7</span>Le Burndown Chart</p>
+<p>Chaque jour, un membre met à jour le <b>Sprint Burndown Chart</b> (le <b>graphe de combustion</b>), <b>dessiné à la main</b> sur un grand papier au mur, pas sur Excel.</p>
+<p>Il montre <b>ce qu'il reste à faire</b> (pas ce qui est fait) : au jour 1, il reste 90 heures de travail. La ligne <b>prévue</b> descend régulièrement jusqu'à 0. La ligne <b>réalisée</b>, c'est la vraie : au jour 6, elle est au-dessus de la prévue, donc l'équipe est en retard. Tout le monde voit tout de suite la <b>distance par rapport au but</b>.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>8</span>Fin du sprint : la Sprint Review</p>
+<p>Vendredi de la 2e semaine, c'est la <b>Sprint Review</b> : on <b>examine le livrable</b>. Il y a l'équipe, Karim et le patron (qui peut inviter qui il veut, par exemple deux clients fidèles).</p>
+<ul>
+<li><b>Pas de PowerPoint</b>, pas de scénario préparé.</li>
+<li>Le patron <b>essaie lui-même l'appli</b>, sur une version de test (une « sandbox ») : il commande une pizza.</li>
+<li>C'est une <b>démonstration interactive</b>. On vérifie surtout que l'appli <b>correspond bien à ce qu'il voulait</b> (l'adéquation du livrable).</li>
+</ul>
+<p>Le paiement n'était pas fini ? Le <b>reste à faire (RAF) retourne dans le Backlog</b> pour le prochain sprint.</p>
+<p class="x">→ Ensuite, dans le cycle Scrum, vient la Sprint Retrospective (pas de slide dans cette partie du cours).</p>
+</div>
+
+<div class="blk recap">
+<p class="sh"><span>✓</span>Le fil de l'histoire en une phrase</p>
+<p>Le patron écrit des <b>User Stories</b> (« en tant que… je veux… ») → elles vont dans le <b>Product Backlog</b>, priorisé selon <b>valeur métier, effort, risque, connaissance technique</b> → le <b>Sprint Planning</b> (2 h max) crée le <b>Sprint Backlog</b> → pendant 2 semaines (objectif <b>stable</b>, équipe <b>autogérée</b> et <b>pluridisciplinaire</b>) : un <b>Daily Scrum</b> de 15 min chaque jour et le <b>Burndown Chart</b> → la <b>Sprint Review</b> : le patron essaie l'appli → le <b>RAF</b> retourne dans le Backlog.</p>
+</div>
+</div>
 </section>
 
 <style>
@@ -956,14 +1260,71 @@ const QD=[
 {"id":"d60","t":"y","ts":"14:41","q":"Parmi les propositions suivantes, laquelle n'est pas un rôle du chef de projet cité dans le cours ?","o":[["Product Owner"],["Gyroscope","Il est cité."],["Timonier","Il est cité."],["Capitaine de navire","Il est cité."]],"w":"Moteur, gyroscope, enseignant, compositeur, timonier, maître de la qualité, architecte, reporter, coach, capitaine de navire, négociateur.","p":0,"th":"acteurs"}
 ];
 
+const QL=[
+{"id":"l01","t":"r","ts":"22:02","q":"Selon le cours, que sont les User Stories ?","o":[["Les fonctionnalités, décrites avec le vocabulaire métier du client"],["Les tâches techniques, décrites avec le vocabulaire des développeurs","Au contraire : on utilise au maximum le vocabulaire métier du client."],["Les comptes-rendus d'activité remplis chaque semaine par l'équipe","Ça, c'est le CRA (le time sheet)."],["Les étapes du projet, de la conception jusqu'à la clôture","Ce sont les 4 étapes d'un projet."]],"w":"Les User Stories sont simplement les fonctionnalités, décrites en utilisant au maximum la terminologie et le vocabulaire métier du client.","p":1,"th":"us"},
+{"id":"l02","t":"r","ts":"22:02","q":"Quel vocabulaire faut-il utiliser pour rédiger une User Story ?","o":[["Le vocabulaire métier du client"],["Le vocabulaire technique de l'équipe","La Story doit être comprise par le client : on utilise son vocabulaire."],["Le vocabulaire du Scrum Master","Rien de tel dans le cours."],["Le vocabulaire des diagrammes de Gantt","Rien à voir avec les User Stories."]],"w":"On utilise au maximum la terminologie et le vocabulaire métier du client.","p":1,"th":"us"},
+{"id":"l03","t":"r","ts":"22:10","q":"Selon le cours, que doit permettre le nom d'une User Story ?","o":[["Décrire clairement la fonctionnalité attendue"],["Indiquer le développeur responsable de la fonctionnalité","Le volontaire apparaît dans le Sprint Backlog, pas dans le nom."],["Donner la durée exacte de développement de la Story","La durée relève de l'estimation, pas du nom."],["Résumer le but du sprint en une seule phrase","Le but du sprint se définit au Sprint Planning."]],"w":"Un nom qui décrit clairement la fonctionnalité : tous les membres de l'équipe et le Product Owner doivent comprendre de quelle fonction il s'agit.","p":1,"th":"us"},
+{"id":"l04","t":"r","ts":"22:10","q":"Dans une User Story, à quoi correspond l'« importance » ?","o":[["À la priorité de la Story"],["À la difficulté technique de la Story","L'importance, c'est la priorité."],["Au nombre de développeurs nécessaires","L'importance, c'est la priorité."],["Au coût standard de la Story","Rien à voir avec le budget."]],"w":"Importance = la priorité des Stories, qui peut changer en cours de réalisation du projet.","p":1,"th":"us"},
+{"id":"l05","t":"r","ts":"22:10","q":"La priorité d'une User Story peut-elle changer en cours de projet ?","o":[["Oui, en cours de réalisation"],["Non, elle est fixée définitivement au départ","Le cours précise : ATTENTION, elle peut être changée."],["Non, sauf si le Scrum Master le décide","Le cours dit simplement qu'elle peut changer."],["Oui, mais seulement à la clôture du projet","Elle peut changer en cours de réalisation."]],"w":"ATTENTION : la priorité d'une Story peut être changée en cours de réalisation du projet.","p":1,"th":"us"},
+{"id":"l06","t":"r","ts":"22:10","q":"Selon le cours, que mesure l'estimation d'une User Story ?","o":[["Le travail pour la développer, la tester et la valider"],["Le nombre d'utilisateurs qui utiliseront la fonctionnalité","Ce n'est pas l'estimation."],["Le bénéfice financier attendu par le client pour cette Story","C'est plutôt la valeur métier."],["La date à laquelle le client souhaite recevoir la fonctionnalité","Ce n'est pas l'estimation."]],"w":"Une estimation de la quantité de travail nécessaire pour développer, tester et valider cette fonctionnalité.","p":1,"th":"us"},
+{"id":"l07","t":"r","ts":"22:10","q":"Qu'est-ce que la « validation du livrable » d'une User Story ?","o":[["Un test simple qui valide la fonctionnalité"],["La signature du contrat par le mandant du projet","Rien à voir avec un contrat."],["L'accord du Scrum Master sur le code","Le Scrum Master ne valide pas les Stories."],["Le passage de la Story au Sprint Planning","Ce n'est pas la validation du livrable."]],"w":"Un test relativement simple (ex : introduire une note et la modifier, la base de données garde la note) : c'est le test de validation de la Story.","p":1,"th":"us"},
+{"id":"l08","t":"r","ts":"23:02","q":"Quelle formulation correspond à une User Story ?","o":[["« En tant qu'acheteur, je veux placer un livre dans mon panier »"],["« Modifier la table PANIER et ajouter une clé étrangère au modèle »","C'est une tâche technique, pas une User Story."],["« Le sprint 2 dure du 3 au 17 mars, avec un Daily à 9 h »","C'est une information de planning."],["« Tom a passé 12 heures sur l'activité C cette semaine »","C'est une ligne de CRA."]],"w":"Forme d'une User Story : « En tant que [qui], je veux [quoi], afin de [pourquoi] ».","p":1,"th":"us"},
+{"id":"l09","t":"r","ts":"22:10","q":"Quels éléments font partie d'une User Story selon le cours ?","o":[["Un identifiant unique dans le Product Backlog"],["Une importance (la priorité)"],["Une estimation de la quantité de travail"],["Le nom du développeur responsable","Le volontaire apparaît dans le Sprint Backlog, pas dans la Story."],["Le coût réel de la Story","Le cours ne parle pas de coût dans la Story."]],"w":"Une User Story : identifiant unique, nom clair, importance (priorité), estimation, validation du livrable.","p":1,"th":"us","m":3},
+{"id":"l10","t":"r","ts":"22:38","q":"Selon le cours, qu'est-ce que le Product Backlog ?","o":[["La liste ordonnée des éléments constitutifs du produit"],["La liste des tâches du sprint en cours, avec leur volontaire","Ça, c'est le Sprint Backlog."],["Le graphique de ce qu'il reste à faire jour après jour","Ça, c'est le Burndown Chart."],["Le compte-rendu de la réunion quotidienne","Le Daily Scrum n'est pas un compte-rendu."]],"w":"Le Product Backlog : point d'entrée unique par produit, liste ordonnée et priorisée des éléments du produit.","p":1,"th":"pb"},
+{"id":"l11","t":"r","ts":"22:38","q":"Combien de Product Backlogs y a-t-il par produit ?","o":[["Un seul, le point d'entrée unique"],["Un par sprint, mis à jour chaque jour","Un par sprint, c'est le Sprint Backlog."],["Un par membre de l'équipe","Il est unique pour le produit."],["Un par User Story du produit","Le Product Backlog contient toutes les Stories."]],"w":"Point d'entrée unique par produit !!!","p":1,"th":"pb"},
+{"id":"l12","t":"r","ts":"22:38","q":"Comment le Product Backlog évolue-t-il ?","o":[["Il évolue tout au long de la vie du produit"],["Il est figé dès le premier sprint","Il évolue tout au long de la vie du produit."],["Il ne change qu'au moment de la clôture du projet","Il évolue en permanence."],["Il est recréé de zéro à chaque sprint","C'est le Sprint Backlog qui est créé à chaque sprint."]],"w":"Le Product Backlog évolue tout au long de la vie du produit.","p":1,"th":"pb"},
+{"id":"l13","t":"r","ts":"22:38","q":"Dans quel ordre le Product Backlog classe-t-il ce que l'équipe peut faire ?","o":[["Par ordre de priorité"],["Par ordre alphabétique","Il est classé par priorité."],["Par ordre d'arrivée des demandes","Il est classé par priorité."],["Par développeur responsable","Il est classé par priorité."]],"w":"Le Product Backlog centralise la liste de ce qui peut être fait par l'équipe, par ordre de priorité.","p":1,"th":"pb"},
+{"id":"l14","t":"r","ts":"22:54","q":"Lequel de ces critères ne sert pas à définir la priorité des éléments du Product Backlog ?","o":[["L'âge du développeur"],["La valeur métier","C'est un des 4 critères."],["L'effort de réalisation","C'est un des 4 critères."],["La connaissance technique","C'est un des 4 critères."]],"w":"Priorité = valeur métier, effort de réalisation, risque, connaissance technique.","p":1,"th":"pb"},
+{"id":"l15","t":"r","ts":"22:54","q":"Quels critères définissent la priorité des éléments du Product Backlog ?","o":[["La valeur métier"],["L'effort de réalisation"],["Le risque"],["La connaissance technique"],["L'ordre d'arrivée des demandes","Ce n'est pas un critère du cours."]],"w":"Les 4 critères cochés sur la slide : valeur métier, effort de réalisation, risque, connaissance technique.","p":1,"th":"pb","m":4},
+{"id":"l16","t":"r","ts":"22:54","q":"Une fonctionnalité de paiement rapporte beaucoup au client mais est techniquement risquée. Quels critères de priorité sont concernés ?","o":[["La valeur métier et le risque"],["Le budget et les délais","Ce sont des aspects du projet, pas des critères de priorité."],["La durée du sprint et le Daily Scrum","Ce ne sont pas des critères de priorité."],["Le Gantt et le chemin critique","Ce sont des outils de planification."]],"w":"Rapporte beaucoup = valeur métier. Techniquement risquée = risque.","p":1,"th":"pb"},
+{"id":"l17","t":"o","ts":"22:38","q":"Quels éléments le Product Backlog contient-il ?","o":[["Des éléments priorisés (User Stories, Use cases…)"],["Les heures facturables de chaque collaborateur","Ça, c'est le CRA."],["Les tâches du sprint avec leur volontaire","Ça, c'est le Sprint Backlog."],["Les jalons, les marges et le chemin critique du projet","Ce sont des notions du réseau d'activité."]],"w":"Le Product Backlog contient des éléments priorisés : User Stories, Use cases…","p":0,"th":"pb"},
+{"id":"l18","t":"r","ts":"23:50","q":"Le sprint se termine alors que le travail n'est pas fini. Que se passe-t-il ?","o":[["Il garde sa date de fin ; le reste à faire retourne au Backlog"],["Il est prolongé jusqu'à ce que tout le travail soit terminé","Le sprint garde toujours sa date finale, réussi ou non."],["Le reste à faire est supprimé définitivement du projet entier","Le RAF retourne dans le Backlog."],["Le Product Owner termine lui-même toutes les tâches restantes","Le RAF retourne dans le Backlog."]],"w":"Le sprint garde toujours sa date finale, réussi ou non. Le RAF (reste à faire) retourne dans le BACKLOG.","p":1,"th":"sprint"},
+{"id":"l19","t":"r","ts":"23:50","q":"Que signifie l'abréviation RAF ?","o":[["Reste à faire"],["Rapport d'avancement final","Non : RAF = reste à faire."],["Ressource affectée au flux","Non : RAF = reste à faire."],["Revue d'analyse fonctionnelle","Non : RAF = reste à faire."]],"w":"RAF = reste à faire. Il retourne dans le Backlog à la fin du sprint.","p":1,"th":"sprint"},
+{"id":"l20","t":"r","ts":"23:50","q":"Quelle est la durée habituelle d'un sprint selon le cours ?","o":[["2 semaines en général, 4 au maximum"],["1 semaine en général, 2 au maximum","C'est 2 semaines en général, 4 au maximum."],["4 semaines en général, 8 au maximum","Le maximum est 4 semaines."],["La durée nécessaire pour finir les Stories","La durée est non extensible."]],"w":"Une durée non extensible et courte : 2 semaines en général (4 maximum).","p":1,"th":"sprint"},
+{"id":"l21","t":"r","ts":"24:38","q":"Pendant un sprint, le Product Owner veut ajouter une nouvelle fonctionnalité à l'objectif. Selon le cours…","o":[["impossible : l'objectif ne change pas pendant un sprint"],["c'est possible si l'équipe accepte de travailler davantage","L'objectif ne change pas pendant un sprint."],["c'est possible si la nouvelle fonctionnalité est prioritaire","Il n'y a pas d'élément à rajouter pendant le sprint."],["le sprint est alors prolongé d'une semaine","La durée du sprint est non extensible."]],"w":"Un objectif clair, stable et limité : il ne change pas pendant un sprint, il n'y a pas d'élément à rajouter.","p":1,"th":"sprint"},
+{"id":"l22","t":"r","ts":"24:38","q":"Comment l'objectif du sprint est-il fixé ?","o":[["Il est décidé en commun, pour tenir dans le délai"],["Il est imposé par le Product Owner seul, sans discussion","Il est décidé en commun."],["Il est fixé par le Scrum Master avant le sprint","Il est décidé en commun."],["Il est tiré du diagramme de Gantt du projet","Il est décidé en commun."]],"w":"L'objectif est décidé en commun pour être réalisable dans le délai.","p":1,"th":"sprint"},
+{"id":"l23","t":"r","ts":"23:28","q":"Lequel de ces éléments ne fait pas partie de la liste « Le Sprint » du cours ?","o":[["Un Gantt par ressources"],["Un Sprint Burndown Chart","Il fait partie de la liste."],["Une auto-organisation","Elle fait partie de la liste."],["Un Daily Scrum quotidien très court","Il fait partie de la liste."]],"w":"Le Sprint : durée non extensible et courte, équipe pluridisciplinaire, auto-organisation, objectif clair, Sprint Planning, Sprint Backlog, Daily Scrum, Burndown Chart, Sprint Review.","p":1,"th":"sprint"},
+{"id":"l24","t":"r","ts":"24:38","q":"Quelles affirmations sur l'objectif d'un sprint sont vraies ?","o":[["Il ne change pas pendant un sprint"],["Il n'y a pas d'élément à rajouter"],["Il est décidé en commun"],["Le Product Owner peut le modifier chaque jour","L'objectif ne change pas pendant un sprint."],["Il est fixé pour toute la durée du projet","Il est fixé pour un sprint, pas pour tout le projet."]],"w":"Objectif clair, stable et limité : le livrable est clair, il ne change pas, rien à rajouter, décidé en commun.","p":1,"th":"sprint","m":3},
+{"id":"l25","t":"o","ts":"24:02","q":"Selon le cours, que doit éviter une équipe pluridisciplinaire ?","o":[["Les rôles spécialisés"],["Le travail en autonomie","Au contraire : on met en avant l'autonomie."],["Les tâches dans des domaines moins familiers","Au contraire : les membres doivent pouvoir les prendre en charge."],["La progression sur d'autres spécialités","Au contraire : chacun continue de progresser."]],"w":"Éviter les rôles spécialisés : multifonctionnel, pas de « ressource vitale » (pas d'analyste, pas de DBA, pas d'architecte…).","p":0,"th":"sprint"},
+{"id":"l26","t":"o","ts":"24:15","q":"Dans une équipe pluridisciplinaire, la spécialiste base de données est absente. Selon le cours, que fait l'équipe ?","o":[["Un autre membre prend la tâche"],["Toute l'équipe attend son retour pour avancer","On ne doit pas attendre le « meilleur du domaine »."],["Le sprint est prolongé jusqu'à son retour","La durée du sprint est non extensible."],["Le Product Owner fait la tâche à sa place","Ce n'est pas le rôle du Product Owner."]],"w":"Aller là où le travail se trouve, sans attendre le « meilleur du domaine ».","p":0,"th":"sprint"},
+{"id":"l27","t":"o","ts":"24:26","q":"Que signifie qu'une équipe Scrum est « auto-organisée » ?","o":[["Elle est autogérée : elle décide quoi faire dans le sprint"],["Elle est dirigée par un team leader qu'elle élit elle-même","Pas de titre : chacun est simplement « membre »."],["Elle choisit elle-même la durée de chaque sprint","La durée est fixe : 2 semaines en général, 4 au maximum."],["Elle travaille sans jamais rencontrer le Product Owner","Le Product Owner participe au Sprint Planning et à la Review."]],"w":"Auto-organisée (autogérée) : grande autonomie et responsabilité, l'équipe décide des éléments à implémenter dans un sprint.","p":0,"th":"sprint"},
+{"id":"l28","t":"o","ts":"24:26","q":"Comment est qualifiée chaque personne de l'équipe Scrum, selon le cours ?","o":[["Simplement de « membre »"],["De « team leader » de l'équipe","Le cours évite justement ce titre."],["De « spécialiste » de son domaine","Le cours évite les titres de spécialiste."],["De « ressource vitale »","Il ne doit pas y avoir de ressource vitale."]],"w":"Chaque personne dans l'équipe est simplement qualifiée de membre.","p":0,"th":"sprint"},
+{"id":"l29","t":"r","ts":"24:49","q":"Quelle est la durée maximale du Sprint Planning ?","o":[["2 heures"],["15 minutes","15 minutes, c'est le Daily Scrum."],["Une journée entière","Le cours dit : 2 heures maximum !!"],["2 semaines","2 semaines, c'est la durée habituelle d'un sprint."]],"w":"Sprint Planning : 2 heures maximum !!","p":1,"th":"planning"},
+{"id":"l30","t":"r","ts":"25:11","q":"Selon le cours, comment doivent être définis les éléments choisis au Sprint Planning ?","o":[["Assez petits pour tenir en moins de temps que le sprint"],["Assez grands pour occuper plusieurs sprints d'affilée","Au contraire : ils doivent tenir dans le sprint."],["Exactement de la même taille que la durée du sprint","Ils doivent être réalisés en moins de temps que le sprint."],["Sans limite de taille : l'équipe s'adaptera au fur et à mesure","Il faut les définir suffisamment petits."]],"w":"Arriver à les définir suffisamment petits afin de pouvoir être réalisés en moins de temps que la durée complète du Sprint.","p":1,"th":"planning"},
+{"id":"l31","t":"r","ts":"25:11","q":"Au Sprint Planning, qui décide de la quantité de travail à réaliser ?","o":[["L'équipe"],["Le Product Owner","L'équipe ne doit pas dépendre de la quantité dictée par le Product Owner."],["Le mandant","Ce n'est pas lui."],["Le Scrum Master","C'est l'équipe qui décide."]],"w":"Décider de la quantité de travail à réaliser, et ne pas dépendre de la quantité de travail dictée par le Product Owner.","p":1,"th":"planning"},
+{"id":"l32","t":"r","ts":"25:23","q":"Comment s'appelle la liste des tâches créée à la fin du Sprint Planning ?","o":[["Le Sprint Backlog"],["Le Product Backlog","Le Product Backlog existe déjà : c'est la liste du produit."],["Le Burndown Chart","C'est un graphique, pas une liste de tâches."],["Le compte-rendu d'activité","Le CRA sert à rapporter les heures."]],"w":"On crée une liste de tâches du sprint nommée SPRINT BACKLOG.","p":1,"th":"planning"},
+{"id":"l33","t":"r","ts":"25:23","q":"Selon le cours, que faut-il prendre en compte en estimant le temps de chaque membre ?","o":[["Le temps réellement disponible (pauses, mails…)"],["Uniquement les heures de bureau prévues au contrat","Il faut tenir compte de la réalité."],["Le temps estimé par le Product Owner","C'est l'équipe qui estime."],["Le temps optimiste de la formule PERT","Le cours parle de temps effectivement disponible."]],"w":"Estimer le temps que chaque membre peut effectivement dédier aux tâches (pauses café, mails, autres tâches, facebook…).","p":1,"th":"planning"},
+{"id":"l34","t":"r","ts":"24:49","q":"Que font le Product Owner et l'équipe au début du Sprint Planning ?","o":[["Ils analysent les éléments prioritaires du Product Backlog"],["Ils font la démonstration du livrable du sprint précédent","Ça, c'est la Sprint Review."],["Ils mettent à jour le Burndown Chart","Il est mis à jour chaque jour pendant le sprint."],["Ils remplissent leurs comptes-rendus d'activité de la semaine","Le CRA n'a rien à voir avec le Sprint Planning."]],"w":"Le Product Owner et l'équipe analysent les éléments de forte priorité du Product Backlog désirés par le Product Owner.","p":1,"th":"planning"},
+{"id":"l35","t":"o","ts":"25:02","q":"Au Sprint Planning, comment formule-t-on le but du sprint ?","o":[["En une phrase résumant l'objectif du sprint"],["En une liste détaillée de toutes les tâches","Ça, c'est le Sprint Backlog."],["Dans un document de plusieurs pages","Le but tient en une phrase."],["Sous forme de diagramme de Gantt","Le but tient en une phrase."]],"w":"Échafauder le but du Sprint, en une phrase résumant l'objectif du Sprint.","p":0,"th":"planning"},
+{"id":"l36","t":"o","ts":"25:36","q":"Qu'est-ce que le Sprint Backlog ?","o":[["La liste évaluée des tâches du sprint"],["La liste de toutes les fonctionnalités du produit","Ça, c'est le Product Backlog."],["Le graphique du travail restant","Ça, c'est le Burndown Chart."],["Le procès-verbal de la Sprint Review","Il n'y a pas de procès-verbal dans le cours."]],"w":"Sprint Backlog = liste évaluée des tâches du Sprint.","p":0,"th":"planning"},
+{"id":"l37","t":"o","ts":"25:50","q":"Comment le Sprint Backlog est-il le plus souvent réalisé ?","o":[["Avec des post-it, sur un tableau visible de tous"],["Dans un fichier Excel envoyé par mail à l'équipe","Le cours parle de post-it sur un tableau visible."],["Dans un rapport écrit rédigé par le Scrum Master","Le cours parle de post-it sur un tableau visible."],["Uniquement dans la tête des développeurs","Il doit être visible de tous en permanence."]],"w":"Le plus souvent fait avec des post-it sur un tableau visible de tous en permanence.","p":0,"th":"planning"},
+{"id":"l38","t":"r","ts":"26:18","q":"Combien de temps dure un Daily Scrum au maximum ?","o":[["15 minutes"],["2 heures","2 heures, c'est le Sprint Planning."],["1 heure","Le cours dit : 15 minutes maximum."],["30 minutes","Le cours dit : 15 minutes maximum."]],"w":"15 minutes maximum, chaque jour à la même heure.","p":1,"th":"daily"},
+{"id":"l39","t":"r","ts":"26:18","q":"Qui participe au Daily Scrum ?","o":[["L'ensemble de l'équipe et le Scrum Master"],["L'équipe et les managers de l'entreprise","On évite la présence de managers."],["Le Product Owner et les utilisateurs uniquement","Ce sont eux qui essaient le livrable à la Sprint Review."],["Le Scrum Master seul, qui fait un rapport","Le Daily réunit toute l'équipe."]],"w":"Il réunit l'ensemble de l'équipe et le ScrumMaster. On évite la présence de managers.","p":1,"th":"daily"},
+{"id":"l40","t":"r","ts":"26:18","q":"Pourquoi évite-t-on la présence de managers au Daily Scrum ?","o":[["Parce qu'ils sont inhibants pour l'équipe"],["Parce que le Daily Scrum dure plus de 2 heures","Il dure 15 minutes maximum."],["Parce qu'ils doivent préparer la Sprint Review","Ce n'est pas la raison du cours."],["Parce qu'ils remplissent le Burndown Chart","Il est tenu par un membre de l'équipe."]],"w":"On évite la présence de managers, inhibants : l'équipe doit pouvoir parler librement de ses problèmes.","p":1,"th":"daily"},
+{"id":"l41","t":"r","ts":"26:39","q":"Lors du Daily Scrum, que dit chaque membre ?","o":[["Ce qu'il a fait depuis la dernière réunion"],["Ce qu'il fera d'ici le prochain Daily Scrum"],["Le souci rencontré ou le risque à venir"],["Le nombre d'heures facturables de sa semaine","Ça, c'est le CRA."],["La solution détaillée à chaque problème","On n'approfondit pas les problèmes : ça se fait après."]],"w":"Chaque membre explique brièvement : ce qu'il a fait, ce qu'il fera, ses soucis ou risques.","p":1,"th":"daily","m":3},
+{"id":"l42","t":"r","ts":"26:52","q":"Un développeur signale un problème complexe pendant le Daily Scrum. Que fait-on ?","o":[["On le note, et on l'approfondit après la réunion"],["On prolonge le Daily jusqu'à trouver la solution","On n'approfondit pas les problèmes pendant le Daily."],["On l'ignore, il sera vu à la Sprint Review","Le problème est noté et traité après."],["On appelle le manager pour qu'il tranche","On évite justement les managers au Daily."]],"w":"On n'approfondit pas les problèmes (ça se fait après). Les problèmes rencontrés sont notés.","p":1,"th":"daily"},
+{"id":"l43","t":"r","ts":"26:52","q":"Lequel de ces énoncés sur le Daily Scrum est faux ?","o":[["C'est un compte-rendu détaillé, comme le GREP"],["Tout le monde reste debout pendant la réunion","C'est vrai : ça booste le groupe."],["Il a lieu chaque jour à la même heure","C'est vrai."],["Le Scrum Master y apporte brièvement son aide","C'est vrai."]],"w":"Ce n'est PAS un compte-rendu genre GREP.","p":1,"th":"daily"},
+{"id":"l44","t":"o","ts":"26:31","q":"Pourquoi les participants restent-ils debout pendant le Daily Scrum ?","o":[["Pour le team-building, et booster le groupe"],["Parce que la salle de réunion n'a pas de chaises","Ce n'est pas la raison du cours."],["Pour que le manager puisse les surveiller","On évite justement la présence de managers."],["Pour que la réunion dure plus longtemps","Le but est au contraire de rester court."]],"w":"Tout le monde reste debout (team-building, et booste le groupe).","p":0,"th":"daily"},
+{"id":"l45","t":"r","ts":"27:05","q":"Que montre surtout un Sprint Burndown Chart ?","o":[["Ce qu'il reste à faire"],["Ce qui a déjà été fait","Il montre surtout ce qu'il reste à faire, plutôt que ce qui a été fait."],["Le coût réel de chaque tâche","Il ne montre pas les coûts."],["Les absences des membres de l'équipe","Ça ressemble au Gantt par ressources disponibles."]],"w":"Il montre surtout ce qu'il reste à faire (plutôt que ce qui a été fait) et indique la distance par rapport au but.","p":1,"th":"burndown"},
+{"id":"l46","t":"r","ts":"27:05","q":"Comment appelle-t-on le Burndown Chart en France ?","o":[["Le graphe de combustion"],["Le diagramme de Gantt","Le Gantt est un autre diagramme."],["Le tableau de bord du sprint","Ce n'est pas le terme du cours."],["Le réseau d'activité","C'est une notion de planification."]],"w":"En France : graphe de combustion.","p":1,"th":"burndown"},
+{"id":"l47","t":"r","ts":"27:05","q":"À quelle fréquence le Burndown Chart est-il mis à jour ?","o":[["Chaque jour, par un membre de l'équipe"],["À la fin de chaque sprint, par le Product Owner","Il est tenu quotidiennement par un membre."],["Chaque semaine, par le Scrum Master","Il est tenu quotidiennement."],["Une seule fois, au Sprint Planning","Il est tenu quotidiennement."]],"w":"Il est tenu quotidiennement par un membre de l'équipe.","p":1,"th":"burndown"},
+{"id":"l48","t":"r","ts":"27:05","q":"Selon le cours, comment le Burndown Chart doit-il être tracé de préférence ?","o":[["À la main, sur un tableau visible"],["Dans Excel, puis imprimé chaque semaine","Le cours préfère la main plutôt qu'Excel."],["Dans le logiciel de planification du chef de projet","Le cours préfère un tableau visible, tracé à la main."],["Dans le CRA de chaque membre","Rien à voir avec le CRA."]],"w":"Tracé de préférence à la main sur un tableau visible (paperboard, whitepaper, brownpaper) plutôt qu'avec Excel.","p":1,"th":"burndown"},
+{"id":"l49","t":"o","ts":"27:21","q":"Sur un Burndown Chart, la courbe « réalisé » est au-dessus de la courbe « prévu ». Qu'est-ce que cela signifie ?","o":[["Il reste plus de travail que prévu : retard"],["L'équipe a de l'avance sur le planning","Au-dessus = plus de travail restant que prévu = retard."],["Le sprint est terminé avant la date prévue","La courbe n'est pas encore à 0."],["Le budget du sprint est dépassé","Le Burndown montre le travail restant, pas le budget."]],"w":"Le graphique montre le travail restant : si le réalisé est au-dessus du prévu, il reste plus à faire que prévu.","p":0,"th":"burndown"},
+{"id":"l50","t":"o","ts":"27:54","q":"À quoi sert la Sprint Review ?","o":[["À examiner le livrable de fin de sprint"],["À choisir les éléments du prochain sprint","Ça, c'est le Sprint Planning."],["À faire le point quotidien de l'équipe","Ça, c'est le Daily Scrum."],["À noter les heures de chaque membre","Ça, c'est le CRA."]],"w":"La Sprint Review sert à l'examen du livrable rendu à la fin du Sprint.","p":0,"th":"review"},
+{"id":"l51","t":"o","ts":"27:54","q":"Lequel de ces énoncés sur la Sprint Review est faux ?","o":[["C'est une présentation PowerPoint préparée"],["Le Product Owner essaie lui-même le livrable","C'est vrai."],["C'est une démonstration interactive","C'est vrai."],["Le Product Owner peut inviter qui il veut","C'est vrai."]],"w":"Ce n'est PAS une présentation PPT, ni un scénario préparé.","p":0,"th":"review"},
+{"id":"l52","t":"o","ts":"27:54","q":"Pendant la Sprint Review, qui essaie le livrable ?","o":[["Le Product Owner et les utilisateurs"],["Uniquement le Scrum Master de l'équipe","Ce sont le Product Owner et les utilisateurs."],["Uniquement les développeurs du sprint","Ce sont le Product Owner et les utilisateurs."],["Les managers de l'entreprise cliente","Ce sont le Product Owner et les utilisateurs."]],"w":"Le Product Owner (et les utilisateurs) essaient le livrable, généralement sur une « sandbox ».","p":0,"th":"review"},
+{"id":"l53","t":"o","ts":"27:54","q":"Que doit-on privilégier lors de la Sprint Review ?","o":[["L'adéquation du livrable"],["La qualité des diapositives","Ce n'est pas une présentation PPT."],["La rapidité de la présentation","On privilégie l'adéquation du livrable."],["Le respect d'un scénario préparé","Ce n'est pas un scénario préparé."]],"w":"On doit privilégier l'adéquation du livrable : est-ce qu'il correspond à ce qui était attendu ?","p":0,"th":"review"}
+];
+
 const TIER={r:['Quasi certain','var(--r)'],o:['Très probable','var(--o)'],y:['Probable','var(--y)'],g:['Possible','var(--g)']};
 const TOP={samedi:[['plan','Planification'],['aspects','5 aspects'],['smart','SMART'],['etapes','4 étapes'],['retards','Retards'],['jalon','Jalon'],['temps','Temps moyen'],['case',"Case d'une tâche"],['reseau','Réseau'],['gantt','Gantt'],['autres','Autres']],
+ lundi:[['us','User Story'],['pb','Product Backlog'],['sprint','Le sprint'],['planning','Sprint Planning'],['daily','Daily Scrum'],['burndown','Burndown'],['review','Sprint Review']],
  dimanche:[['budget','Budget'],['pi','π'],['cra','Suivi / CRA'],['acteurs','Acteurs'],['waterfall','Waterfall'],['agile','Agile'],['scrum','Scrum'],['timebox','Timebox et DoD'],['roles','Rôles']]};
 const thName=k=>((TOP[DAY]||[]).find(z=>z[0]===k)||[k,k])[1];
-const DAYS={samedi:{Q:QS,key:'gp-samedi-erreurs-v3',rng:'0:00 → 11:35'},dimanche:{Q:QD,key:'gp-dimanche-erreurs-v1',rng:'11:35 → 21:48'}};
+const DAYS={samedi:{Q:QS,key:'gp-samedi-erreurs-v3',rng:'0:00 → 11:35'},dimanche:{Q:QD,key:'gp-dimanche-erreurs-v1',rng:'11:35 → 21:48'},lundi:{Q:QL,key:'gp-lundi-erreurs-v1',rng:'22:00 → 28:40'}};
 let DAY,Q,KEY,errs={},byId={};
 try{if(!localStorage.getItem('gp-samedi-erreurs-v3')){const e={},o=JSON.parse(localStorage.getItem('gp-samedi-erreurs-v2')||'{}')||{};for(const k in o)if(MIG[k])e[MIG[k]]=o[k];localStorage.setItem('gp-samedi-erreurs-v3',JSON.stringify(e))}}catch(e){}
-function setDay(d){if(!DAYS[d])d='dimanche';DAY=d;Q=DAYS[d].Q;KEY=DAYS[d].key;byId=Object.fromEntries(Q.map(x=>[x.id,x]));
+function setDay(d){if(!DAYS[d])d='lundi';DAY=d;Q=DAYS[d].Q;KEY=DAYS[d].key;byId=Object.fromEntries(Q.map(x=>[x.id,x]));
   try{errs=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){errs={}}
   try{localStorage.setItem('gp-day',d)}catch(e){}
   document.querySelectorAll('.days button[data-day]').forEach(b=>b.setAttribute('aria-current',b.dataset.day===d));
@@ -1093,7 +1454,7 @@ document.addEventListener('click',e=>{
   if(t.id==='clrY'){errs={};save();badge();drawErrs();return}
 });
 function route(){const h=location.hash.slice(1).split('-');let d=h[0],v=h[1];
-  if(!DAYS[d]){v=h[0];let s=null;try{s=localStorage.getItem('gp-day')}catch(e){}d=DAYS[s]?s:'dimanche';if(!v){try{v=localStorage.getItem('gp-view')}catch(e){}}}
+  if(!DAYS[d]){v=h[0];let s=null;try{s=localStorage.getItem('gp-day')}catch(e){}d=DAYS[s]?s:'lundi';if(!v){try{v=localStorage.getItem('gp-view')}catch(e){}}}
   if(d!==DAY)setDay(d);view(v||'fiche')}
 document.querySelectorAll('.vid video').forEach(v=>{const k='gp-video-'+v.closest('.vid').dataset.day;let last=0;
   v.addEventListener('loadedmetadata',()=>{try{const p=+localStorage.getItem(k)||0;if(p>3&&p<v.duration-5)v.currentTime=p}catch(e){}});
