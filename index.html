@@ -662,7 +662,7 @@ function draw(){
   if(S.i>=S.queue.length)return end();
   const x=byId[S.queue[S.i]],[tl,tc]=TIER[x.t],n=S.queue.length;
   S.cur=shuf(x.o.map((o,k)=>({t:o[0],why:o[1],ok:k===0})));
-  box.innerHTML=(S.mode==='err'?`<div class="errbar"><span>Entraînement sur tes erreurs</span><button class="linkbtn" id="backall">Revenir au QCM complet</button></div>`:'')+`<div class="qhead"><span>${S.mode==='err'?'Mes erreurs · ':''}Question <b>${S.i+1}</b> sur ${n}</span><span>${S.score} juste${S.score>1?'s':''}</span></div>
+  box.innerHTML=(S.mode==='err'?`<div class="errbar"><span>Mode erreurs</span><button class="linkbtn" id="backall">← Retour au QCM complet</button></div>`:'')+`<div class="qhead"><span>${S.mode==='err'?'Mes erreurs · ':''}Question <b>${S.i+1}</b> sur ${n}</span><span>${S.score} juste${S.score>1?'s':''}</span></div>
   <div class="bar"><i style="width:${S.i/n*100}%"></i></div>
   <div class="card"><span class="tag"><i style="background:${tc}"></i>${x.p?'★ ':''}${tl} · vidéo ${x.ts}</span>
   <div class="q">${esc(x.q)}</div>
