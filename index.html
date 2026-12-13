@@ -51,6 +51,10 @@ h1,h2,.disp{font-family:"Space Grotesk",Inter,sans-serif}
 
 <style>
 .paper[hidden],.vid[hidden],.seg[hidden]{display:none}
+.rbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ko);font-weight:600;font-size:14px}
+#ask{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--kos);border:1px solid #f1c4bf;font-size:14.5px;line-height:1.4}
+.askb{display:flex;gap:8px;margin-top:10px}.askb .btn{flex:1;min-height:44px;font-size:15px;padding:0 10px}
+.btn.danger{background:var(--ko)}
 .seg{display:flex;gap:4px;background:#e6eaf3;border-radius:12px;padding:4px;margin:0 0 12px}
 .seg button{flex:1;min-height:42px;border-radius:9px;font-weight:600;font-size:14.5px;color:var(--mut)}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(10,20,50,.12)}
@@ -1036,11 +1040,11 @@ function end(){
 function drawErrs(){
   const list=Q.filter(x=>errs[x.id]),box=document.getElementById('errs');
   if(!list.length){box.innerHTML=`<div class="card empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/></svg><h2 class="disp">Aucune erreur</h2><p style="color:var(--mut)">Fais le QCM : les questions ratées apparaîtront ici.</p><button class="btn" data-v="qcm" style="margin-top:12px">Aller au QCM</button></div>`;return}
-  box.innerHTML=`<div class="ehead"><div><h2 class="disp">${list.length} à revoir</h2><p>Une question sort de la liste quand tu y réponds juste.</p></div></div>
+  box.innerHTML=`<div class="ehead"><div><h2 class="disp">${list.length} à revoir</h2><p>Une question sort de la liste quand tu y réponds juste.</p></div><button class="rbtn" id="clr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Réinitialiser</button></div>
+  <div class="ask" id="ask">Réinitialiser toutes tes erreurs de ce jour ? Cette action est définitive. <span class="askb"><button class="btn danger" id="clrY">Oui, réinitialiser</button><button class="btn ghost" id="clrN">Annuler</button></span></div>
   <button class="btn full" id="train" style="margin-top:0">S'entraîner sur mes erreurs</button>
   <div class="elist">${list.map(x=>{const [tl,tc]=TIER[x.t];return `<div class="eitem"><span class="cnt">raté ${errs[x.id]}×</span><span class="tag"><i style="background:${tc}"></i>${tl} · vidéo ${x.ts}</span><div class="eq">${esc(x.q)}</div><div class="ea">${ICO.ok.replace('22','18').replace('22','18')}<span>${x.o.slice(0,x.m||1).map(o=>esc(o[0])).join(' · ')}</span></div><p class="ew">${esc(x.w)}</p></div>`}).join('')}</div>
-  <button class="linkbtn" id="clr">Effacer toutes les erreurs</button>
-  <div class="ask" id="ask">Effacer toutes les erreurs ? <button class="linkbtn" id="clrY" style="color:var(--ko)">Oui, effacer</button> · <button class="linkbtn" id="clrN">Non</button></div>`;
+`;
 }
 let CUR='fiche';
 function view(v){
