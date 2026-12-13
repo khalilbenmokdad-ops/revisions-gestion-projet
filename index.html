@@ -50,7 +50,9 @@ h1,h2,.disp{font-family:"Space Grotesk",Inter,sans-serif}
 </header>
 
 <style>
-.paper[hidden]{display:none}
+.paper[hidden],.vid[hidden]{display:none}
+.vid{margin:0 0 16px}.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#111;border:1px solid var(--line)}
+.vlab{margin:0 0 8px;font-size:13px;color:var(--mut)}.vlab b{color:var(--ink);font-weight:600}
 main{padding:20px 0 calc(110px + env(safe-area-inset-bottom))}
 .view[hidden]{display:none}
 .lead{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:0 0 14px}
@@ -72,6 +74,8 @@ main{padding:20px 0 calc(110px + env(safe-area-inset-bottom))}
 <main class="wrap">
 <section class="view" id="v-fiche">
 <p class="lead"><span><b>Fiche de révision</b> · <span id="rng">11:35 → 21:48</span></span><span><span style="color:var(--r);font-weight:700">★</span> cité par le prof</span><span><i>italique</i> = explication</span></p>
+<div class="vid" data-day="samedi" hidden><p class="vlab"><b>Vidéo explicative</b> · 6 min 25 · avec les slides du cours</p><video controls preload="none" playsinline poster="poster-samedi.jpg" src="video-samedi.mp4"></video></div>
+<div class="vid" data-day="dimanche"><p class="vlab"><b>Vidéo explicative</b> · 4 min 20 · avec les slides du cours</p><video controls preload="none" playsinline poster="poster-dimanche.jpg" src="video-dimanche.mp4"></video></div>
 <div class="paper" data-day="samedi" hidden>
 
 <div class="blk" style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px">
@@ -632,7 +636,8 @@ function setDay(d){if(!DAYS[d])d='dimanche';DAY=d;Q=DAYS[d].Q;KEY=DAYS[d].key;by
   try{errs=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){errs={}}
   try{localStorage.setItem('gp-day',d)}catch(e){}
   document.querySelectorAll('.days button[data-day]').forEach(b=>b.setAttribute('aria-current',b.dataset.day===d));
-  document.querySelectorAll('.paper[data-day]').forEach(p=>p.hidden=p.dataset.day!==d);
+  document.querySelectorAll('.paper[data-day],.vid[data-day]').forEach(p=>p.hidden=p.dataset.day!==d);
+  document.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});
   document.getElementById('rng').textContent=DAYS[d].rng;
   badge();start('all')}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(errs))}catch(e){}};
