@@ -51,6 +51,7 @@ h1,h2,.disp{font-family:"Space Grotesk",Inter,sans-serif}
 
 <style>
 .paper[hidden],.vid[hidden]{display:none}
+.errbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff4e5;border:1px solid #f3d3a6;color:#8a5200;border-radius:12px;padding:6px 6px 6px 14px;margin-bottom:12px;font-size:14px;font-weight:600}.errbar .linkbtn{margin:0;color:#1240e0;font-weight:600;min-height:40px;padding:0 8px}
 .vid{margin:0 0 16px}.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#111;border:1px solid var(--line)}
 .vlab{margin:0 0 8px;font-size:13px;color:var(--mut)}.vlab b{color:var(--ink);font-weight:600}
 main{padding:20px 0 calc(110px + env(safe-area-inset-bottom))}
@@ -641,7 +642,7 @@ function setDay(d){if(!DAYS[d])d='dimanche';DAY=d;Q=DAYS[d].Q;KEY=DAYS[d].key;by
   document.getElementById('rng').textContent=DAYS[d].rng;
   badge();if(!loadProg())start('all');else draw()}
 const PK=()=>'gp-'+DAY+'-progression-v1';
-function saveProg(){try{localStorage.setItem(PK(),JSON.stringify({mode:S.mode,queue:S.queue,i:S.i,score:S.score}))}catch(e){}}
+function saveProg(){if(S.mode!=='all')return;try{localStorage.setItem(PK(),JSON.stringify({mode:S.mode,queue:S.queue,i:S.i,score:S.score}))}catch(e){}}
 function loadProg(){try{const p=JSON.parse(localStorage.getItem(PK())||'null');
   if(!p||!Array.isArray(p.queue)||!p.queue.length||!p.queue.every(id=>byId[id]))return false;
   S.mode=p.mode==='err'?'err':'all';S.queue=p.queue;S.i=Math.min(Math.max(+p.i||0,0),p.queue.length);S.score=Math.max(+p.score||0,0);return true}catch(e){return false}}
@@ -657,11 +658,11 @@ function start(mode){S.mode=mode;S.queue=shuf(mode==='err'?Q.filter(x=>errs[x.id
 function draw(){
   document.body.classList.remove('answered');
   const box=document.getElementById('quiz');
-  if(!S.queue.length){box.innerHTML='<div class="card empty"><h2 class="disp">Rien à revoir</h2><p>Aucune erreur enregistrée.</p></div>';return}
+  if(!S.queue.length){box.innerHTML='<div class="card empty"><h2 class="disp">Rien à revoir</h2><p>Aucune erreur enregistrée.</p><button class="btn" id="backall" style="margin-top:12px">Revenir au QCM complet</button></div>';return}
   if(S.i>=S.queue.length)return end();
   const x=byId[S.queue[S.i]],[tl,tc]=TIER[x.t],n=S.queue.length;
   S.cur=shuf(x.o.map((o,k)=>({t:o[0],why:o[1],ok:k===0})));
-  box.innerHTML=`<div class="qhead"><span>${S.mode==='err'?'Mes erreurs · ':''}Question <b>${S.i+1}</b> sur ${n}</span><span>${S.score} juste${S.score>1?'s':''}</span></div>
+  box.innerHTML=(S.mode==='err'?`<div class="errbar"><span>Entraînement sur tes erreurs</span><button class="linkbtn" id="backall">Revenir au QCM complet</button></div>`:'')+`<div class="qhead"><span>${S.mode==='err'?'Mes erreurs · ':''}Question <b>${S.i+1}</b> sur ${n}</span><span>${S.score} juste${S.score>1?'s':''}</span></div>
   <div class="bar"><i style="width:${S.i/n*100}%"></i></div>
   <div class="card"><span class="tag"><i style="background:${tc}"></i>${x.p?'★ ':''}${tl} · vidéo ${x.ts}</span>
   <div class="q">${esc(x.q)}</div>
@@ -680,7 +681,7 @@ function answer(k){
     <p><span class="lbl">Bonne réponse</span><b>${esc(good.t)}</b></p>
     <p><span class="lbl">Pourquoi</span>${esc(x.w)}</p></div>`}
   badge();
-  try{localStorage.setItem(PK(),JSON.stringify({mode:S.mode,queue:S.queue,i:S.i+1,score:S.score}))}catch(e){}
+  if(S.mode==='all'){try{localStorage.setItem(PK(),JSON.stringify({mode:S.mode,queue:S.queue,i:S.i+1,score:S.score}))}catch(e){}}
   document.getElementById('fb').innerHTML=h+`<div class="act"><div class="in"><button class="btn" id="nx">${S.i+1<S.queue.length?'Question suivante':'Voir mon résultat'}</button></div></div>`;
   document.body.classList.add('answered');
   document.getElementById('fb').scrollIntoView({behavior:'smooth',block:'start'});
@@ -692,7 +693,7 @@ function end(){
   <svg class="ring" viewBox="0 0 150 150" role="img" aria-label="${p} %"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="${p>=80?'var(--ok)':p>=50?'var(--acc)':'var(--ko)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="83" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="30" font-weight="700" fill="var(--ink)">${p} %</text></svg>
   <h2 class="disp">${S.score} / ${n}</h2><p>${msg}</p>
   <p style="margin-top:6px">${ne?ne+' question'+(ne>1?'s':'')+' à revoir.':'Aucune erreur en attente.'}</p>
-  <div class="row">${ne?'<button class="btn" data-v="erreurs">Revoir mes erreurs</button>':''}<button class="btn ghost" id="again">Recommencer</button></div></div>`;
+  <div class="row">${ne?'<button class="btn" data-v="erreurs">Revoir mes erreurs</button>':''}${S.mode==='err'?'<button class="btn ghost" id="backall">Revenir au QCM complet</button>':'<button class="btn ghost" id="again">Recommencer</button>'}</div></div>`;
 }
 function drawErrs(){
   const list=Q.filter(x=>errs[x.id]),box=document.getElementById('errs');
@@ -716,10 +717,11 @@ function view(v){
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.day){if(t.dataset.day!==DAY){setDay(t.dataset.day);view(CUR)}return}
-  if(t.dataset.v){if(t.dataset.v==='qcm'&&S.mode==='err'&&!S.queue.length)start('all');view(t.dataset.v);return}
+  if(t.dataset.v){if(t.dataset.v==='qcm'&&S.mode==='err'&&(!S.queue.length||S.i>=S.queue.length)){if(!loadProg())start('all');else draw()}view(t.dataset.v);return}
   if(t.classList.contains('opt')){answer(+t.dataset.k);return}
   if(t.id==='nx'){S.i++;saveProg();draw();window.scrollTo({top:0});return}
   if(t.id==='again'){start(S.mode);return}
+  if(t.id==='backall'){if(!loadProg())start('all');else draw();window.scrollTo({top:0});return}
   if(t.id==='train'){start('err');view('qcm');return}
   if(t.id==='clr'){document.getElementById('ask').style.display='block';return}
   if(t.id==='clrN'){document.getElementById('ask').style.display='none';return}
