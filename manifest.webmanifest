@@ -3,7 +3,7 @@
   "short_name": "Révisions GP",
   "description": "QCM de révision en gestion de projet, jour par jour, avec revue des erreurs.",
   "lang": "fr",
-  "start_url": "./#samedi",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fb",
