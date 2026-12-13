@@ -379,6 +379,7 @@ main{padding:20px 0 calc(110px + env(safe-area-inset-bottom))}
 <p>Bella a un <b>besoin</b> → WebStart lance un <b>projet</b> → Sara vérifie les <b>5 aspects</b> et écrit un objectif <b>SMART</b> → elle <b>planifie</b> en <b>4 étapes</b> → elle liste les <b>opérations</b>, estime les durées avec <b>a, m, b</b> → elle trouve le <b>chemin critique</b> et les <b>marges</b> dans le <b>réseau</b> → elle pose un <b>jalon</b> → elle fait les <b>3 Gantt</b> → elle repère les <b>retards</b> le plus tôt possible.</p>
 </div>
 </div>
+<div class="seg" data-day="dimanche" role="tablist"><button data-kind="fiche" aria-pressed="true">Fiche</button><button data-kind="histoire" aria-pressed="false">L'histoire</button></div>
 <div class="paper" data-day="dimanche"><div class="blk" style="display: flex; align-items: center; gap: 7px; margin-bottom: 5px">
 <span style="width: 11px; height: 11px; border-radius: 50%; background: #C0392B; flex-shrink: 0"></span>
 <span style="font-weight: 800; color: #A32D20; letter-spacing: 0.4px">QUASI CERTAIN</span>
@@ -584,6 +585,147 @@ main{padding:20px 0 calc(110px + env(safe-area-inset-bottom))}
 
 <div class="blk">
 <p><b>Lean management (18:21)</b> : avec le cours de Management de la Qualité, on verra comment le « Lean management », une méthode Qualité, peut se coupler avec les méthodes Agiles pour créer le management Agile.</p>
+</div>
+</div>
+<div class="paper story" data-day="dimanche" data-kind="histoire" hidden><div class="blk story-intro">
+<p><b>La suite de l'histoire :</b> on retrouve l'agence <b>WebStart</b> et l'appli de la pizzeria <b>Bella</b>, avec <b>Sara</b> (cheffe de projet), <b>Tom</b> (développeur) et <b>Léa</b> (designer). Cette fois, on parle <b>argent</b>, <b>suivi des heures</b>, <b>qui décide quoi</b>, puis de la façon de travailler : d'abord en <b>Waterfall</b>, ensuite en <b>Scrum</b>. Chaque <b>mot en gras</b> est une notion du cours.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>1</span>Sara fait le budget</p>
+<p>Pour <b>positionner les coûts sur le plan du projet</b>, Sara sépare deux sortes de dépenses :</p>
+<ul>
+<li><b>Investissements</b> : WebStart doit acheter une licence de logiciel à 2'000 CHF. On met le <b>coût réel</b>, <b>au moment où la dépense arrive</b> (le jour de l'achat).</li>
+<li><b>Ressources</b> : pour les personnes, on utilise un <b>coût standard par unité de temps</b>. <b>Ressource × unité de temps = coût standard</b> : Tom, c'est <b>800 CHF par jour</b>, Léa 600 CHF par jour.</li>
+</ul>
+<p>Ensuite, elle <b>place ces coûts sur les activités</b> du projet. Exemple, l'activité C « Créer la base de données » (4 jours) : Tom 4 × 800 = 3'200 CHF, plus un serveur de test loué 4 × 100 = 400 CHF. <b>Coût de l'activité C : 3'600 CHF.</b></p>
+<p class="x">→ Comme dans l'exemple du cours (spécialiste réseau + salle de cours = 17'500 CHF) : coût standard × durée, pour chaque ressource, puis on additionne.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>2</span>Le multiplicateur π</p>
+<p>En additionnant toutes les activités, Sara arrive à <b>16'000 CHF</b>. Elle se souvient de la règle de son prof : avec les imprévus, un projet finit souvent par coûter <b>environ 3,14 fois</b> plus que prévu. 16'000 × π ≈ <b>50'000 CHF</b>.</p>
+<p>Elle prévient le patron : avec 20'000 CHF, c'est serré. Ils décident de commencer par une version simple de l'appli.</p>
+<p class="x">→ On multiplie son estimation par π pour avoir une idée plus réaliste du coût final (règle dite à l'oral, pas sur les slides).</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>3</span>Chaque vendredi, le CRA</p>
+<p>Pour suivre les coûts, Sara utilise le <b>modèle simple de suivi des coûts</b> : <b>suivre les heures de travail des ressources</b> sur le projet.</p>
+<p>Chaque vendredi, Tom remplit son <b>compte-rendu d'activité (CRA)</b> sur papier ou à l'ordinateur, c'est le <b>time sheet</b> :</p>
+<ul>
+<li>32 heures sur le projet Bella → <b>heures facturables</b></li>
+<li>8 heures de formation interne → <b>heures non facturables</b></li>
+</ul>
+<p>Et surtout, il ne note pas juste « 32 h sur Bella » : il écrit 12 h sur l'activité C et 20 h sur l'activité D. Les heures sont <b>attribuées aux activités du projet</b>, <b>pas seulement au projet globalement</b>.</p>
+<p class="x">→ Grâce à ça, Sara sait exactement quelle tâche coûte plus cher que prévu.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>4</span>Sara surveille les courbes</p>
+<p>Avec les heures et les factures, Sara trace :</p>
+<ul>
+<li>l'<b>histogramme de la charge financière</b> : combien le projet coûte chaque semaine ;</li>
+<li>le planning <b>au plus tôt</b> (les dépenses sont étalées) et <b>au plus tard</b> (une grosse partie des dépenses tombe à la fin) ;</li>
+<li>le <b>suivi financier</b> : <b>planifié</b> contre <b>réalisé</b>, mois par mois et en cumulé.</li>
+</ul>
+<p>En semaine 3, la courbe du réalisé passe au-dessus du planifié : le voyant passe au rouge. Sara réagit tout de suite.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>5</span>Qui est qui ? Les acteurs</p>
+<p>Le projet a <b>3 niveaux d'acteurs</b> :</p>
+<ul>
+<li><b>Conduite</b> : le patron de Bella, c'est le <b>mandant</b> = le <b>maître d'ouvrage (MOA)</b>, celui qui commande. Avec lui, le <b>comité du projet</b>.</li>
+<li><b>Direction</b> : Sara, c'est la <b>direction du projet</b> = le <b>maître d'œuvre (MOE)</b>, celle qui fait réaliser. Une assistante de WebStart tient le <b>project office</b>.</li>
+<li><b>Exécution</b> : Tom et Léa, les <b>collaborateurs</b> du projet.</li>
+</ul>
+<p>Sara joue plein de <b>rôles de chef de projet</b> : <b>moteur</b> (elle fait avancer), <b>timonier</b> (elle garde le cap), <b>négociateur</b> (avec le patron), <b>coach</b> (avec l'équipe), <b>reporter</b> (elle rend compte)…</p>
+<p class="x">→ MO<b>A</b> = celui qui <b>A</b>chète · MO<b>E</b> = celui qui <b>E</b>xécute.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>6</span>Version 1 : en Waterfall</p>
+<p>Pour la première version, WebStart travaille en <b>Waterfall</b>, la <b>méthode « cascade »</b> : on fait les étapes <b>une après l'autre</b>, comme sur une <b>chaîne de montage</b>.</p>
+<p>Analyse → design → développement → test → mise en production.</p>
+<p>Léa dessine <b>tous</b> les écrans, puis Tom code <b>tout</b>, puis on teste <b>tout</b> : on développe à l'<b>horizontale</b>, couche par couche.</p>
+<ul>
+<li><b>Avantages</b> : c'est <b>très facile à comprendre</b> et <b>simple à expliquer</b> au patron. Un livrable est fait dès la première étape, puis complété à chaque étape.</li>
+<li><b>Désavantages</b> : en semaine 2, le patron veut ajouter la <b>livraison à domicile</b>. Impossible : en Waterfall, <b>le mandant ne peut pas demander de modification</b>. Les tests prennent du retard, tout attend derrière (<b>bouchon</b>). Et si une étape est mal faite, <b>tout le projet est à risque</b>.</li>
+</ul>
+<p class="x">→ Le Waterfall reste la <b>première méthode qu'un chef de projet doit apprendre</b>, mais c'est une des <b>moins flexibles</b>, et elle est <b>dépassée</b> pour le développement.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>7</span>Pour la version 2, on passe à l'Agile</p>
+<p>Le patron veut maintenant le paiement en ligne et la livraison. Sara propose les <b>méthodes agiles</b> : des <b>groupes de pratiques de projets</b>. Elles ont un point commun, l'<b>Agile manifesto</b> :</p>
+<ul>
+<li>les <b>individus et leurs interactions</b> : l'équipe se parle tous les jours ;</li>
+<li>des <b>logiciels opérationnels</b> : on livre une appli qui marche, pas des documents ;</li>
+<li>la <b>collaboration avec les clients</b> : le patron participe ;</li>
+<li>l'<b>adaptation au changement</b> : il peut changer d'avis, on s'adapte.</li>
+</ul>
+<p>Parmi les méthodes agiles (l'une des premières était le <b>RAD</b>), deux <b>tiennent le haut du pavé</b> : <b>XP</b> et <b>Scrum</b>. WebStart choisit <b>Scrum</b>.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>8</span>Scrum, les sprints et le vertical</p>
+<p><b>Scrum</b> est un <b>cadre de développement</b> dans lequel des <b>équipes plurifonctionnelles</b> (design, code, tests) réalisent le produit de manière <b>itérative et incrémentale</b> : on répète le même cycle, et à chaque fois l'appli grandit d'un morceau.</p>
+<p>Le projet est découpé en <b>boîtes de temps</b> de 2 semaines : les <b>sprints</b>.</p>
+<ul>
+<li>Sprint 1 : « commander une pizza »</li>
+<li>Sprint 2 : « payer en ligne »</li>
+<li>Sprint 3 : « suivre sa livraison »</li>
+</ul>
+<p>Dans chaque sprint, la fonctionnalité est faite <b>de bout en bout</b> : Léa la dessine, Tom la code, on la teste, dans le même sprint. On développe <b>verticalement</b>, et non plus horizontalement par couche.</p>
+<p class="x">→ Ne pas confondre : <b>Scrum</b> = la méthode · un <b>sprint</b> = une boîte de temps dans Scrum.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>9</span>La timebox et le « terminé »</p>
+<p>Un sprint dure <b>2 semaines</b> (souvent 2, <b>jamais plus de 4</b>), et les sprints s'enchaînent sans interruption.</p>
+<p>Fin du sprint 2, vendredi : le paiement n'est pas fini. Le sprint <b>s'arrête quand même</b> à la date prévue. Il est <b>timeboxé</b> : il finit à une date précise, <b>que le travail soit terminé ou non</b>, et n'est <b>jamais prolongé</b>.</p>
+<p>« Commander une pizza » est livré à la fin du sprint 1 : c'est un <b>produit opérationnel</b>, réellement <b>terminé</b>. Selon la <b>Definition of Done</b>, il est :</p>
+<ul>
+<li><b>intégré</b> dans l'appli,</li>
+<li><b>entièrement testé</b>,</li>
+<li><b>documenté pour ses utilisateurs</b> (une petite aide pour les clients),</li>
+<li><b>potentiellement déployable</b> : on pourrait le mettre en ligne demain.</li>
+</ul>
+</div>
+
+<div class="blk">
+<p class="sh"><span>10</span>Le cycle d'un sprint</p>
+<ol>
+<li><b>Product Backlog</b> : la liste <b>priorisée</b> de tout ce que l'appli doit faire.</li>
+<li><b>Sprint Planning</b> : l'équipe choisit ce qu'elle fera dans ce sprint.</li>
+<li><b>Sprint Backlog</b> : la liste du sprint en cours.</li>
+<li><b>Sprint Execution</b>, avec chaque matin le <b>Daily Scrum</b> (la <b>mêlée</b> toutes les 24 heures) : le point rapide de l'équipe.</li>
+<li><b>Sprint Review</b> : le patron voit ce qui a été fait.</li>
+<li><b>Produit livrable</b> : un morceau d'appli <b>potentiellement livrable</b>.</li>
+<li><b>Sprint Retrospective</b> : l'équipe se demande comment mieux travailler au prochain sprint.</li>
+</ol>
+</div>
+
+<div class="blk">
+<p class="sh"><span>11</span>Les rôles dans l'équipe Scrum</p>
+<p>L'<b>équipe Scrum</b> = <b>Product Owner</b> + <b>Scrum Master</b> + <b>membres</b>. Autour d'elle : les <b>users</b> (les clients de la pizzeria) et les <b>stakeholders</b> (les parties prenantes : livreurs, associés du patron).</p>
+<ul>
+<li><b>Product Owner</b> : c'est le <b>patron de Bella</b> lui-même (le Product Owner <b>peut être un mandant externe</b>). Il <b>définit le produit</b> qui apporte le <b>maximum de valeur métier</b>, dans le temps et le budget, et il en est le <b>garant</b>. Il décrit chaque fonctionnalité sous forme de <b>User Story</b> (réalisable en <b>1 seule itération</b>), les range dans le <b>Product Backlog</b> priorisé, le <b>maintient</b>, et <b>accepte ou refuse</b> les Story livrées.</li>
+<li><b>Scrum Master</b> : c'est <b>Karim</b>, un collègue de WebStart. Il <b>fait respecter les règles de Scrum</b>, facilite la communication et aide à <b>supprimer les obstacles</b>. Quand un commercial vient sans arrêt demander des choses à Tom, Karim <b>protège l'équipe des interférences extérieures</b>. Attention : il <b>n'est PAS le manager</b> de l'équipe ni le chef de projet. C'est un <b>facilitateur, formateur et coach</b>.</li>
+<li><b>Équipe de développement</b> : Tom et Léa. Elle <b>transforme les besoins en fonctionnalités utilisables</b>, elle est <b>pluridisciplinaire</b>, et chacun est <b>responsable de la qualité</b> de ce qu'il livre.</li>
+</ul>
+<p class="x">→ Product Owner = le client dans l'équipe · Scrum Master = un coach, pas un chef.</p>
+</div>
+
+<div class="blk">
+<p class="sh"><span>12</span>Et le Lean ?</p>
+<p>Plus tard, dans le cours de Management de la Qualité, on verra que le <b>Lean management</b>, une méthode Qualité, peut se <b>coupler avec les méthodes agiles</b> pour créer le <b>management agile</b>.</p>
+</div>
+
+<div class="blk recap">
+<p class="sh"><span>✓</span>Le fil de l'histoire en une phrase</p>
+<p>Sara fait le <b>budget</b> (<b>investissements</b> au coût réel, <b>ressources</b> au coût standard, placés sur les <b>activités</b>) → elle multiplie par <b>π</b> → elle suit les heures avec le <b>CRA</b> et les <b>courbes</b> → elle sait qui est <b>MOA</b> et <b>MOE</b> → la version 1 en <b>Waterfall</b> bloque les changements → la version 2 passe en <b>Scrum</b> : <b>sprints timeboxés</b>, développement <b>vertical</b>, produit <b>terminé</b> à chaque sprint, avec un <b>Product Owner</b>, un <b>Scrum Master</b> et une <b>équipe</b>.</p>
 </div>
 </div>
 </section>
