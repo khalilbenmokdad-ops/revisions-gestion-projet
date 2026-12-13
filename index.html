@@ -56,6 +56,8 @@ h1,h2,.disp{font-family:"Space Grotesk",Inter,sans-serif}
 @media(min-width:700px){.chips{flex-wrap:wrap;overflow:visible}}
 .chip small{font-size:12px;font-weight:600;color:var(--mut)}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.chip[aria-pressed=true] small{color:rgba(255,255,255,.8)}
+.chip.done{background:#e6f5ea;border-color:#1e8449;color:#17663a}.chip.done small{color:#1e8449}.chip.done::before{content:'✓';font-weight:800}
+.chip.done[aria-pressed=true]{background:#1e8449;border-color:#1e8449;color:#fff}.chip.done[aria-pressed=true] small{color:rgba(255,255,255,.85)}
 .rlink{color:var(--acc);font-weight:600;font-size:14px;padding:4px 0}
 #rstask{display:none;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--kos);border:1px solid #f1c4bf;font-size:14.5px;line-height:1.4}
 .rbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ko);font-weight:600;font-size:14px}
@@ -990,8 +992,9 @@ let S={mode:'all',queue:[],i:0,score:0};
 
 function badge(){const b=document.getElementById('nb'),n=nErr();b.textContent=n||'';b.dataset.n=n}
 function start(mode,th){S.mode=mode;S.th=mode==='topic'?th:null;S.queue=shuf(mode==='err'?Q.filter(x=>errs[x.id]):mode==='topic'?Q.filter(x=>x.th===th):Q).map(x=>x.id);S.i=0;S.score=0;saveProg();draw()}
-function chips(){if(S.mode==='err')return '';const cur=S.mode==='topic'?S.th:'';
-  return `<div class="chips" role="tablist"><button class="chip" data-th="" aria-pressed="${cur===''}">Tout<small>${Q.length}</small></button>${(TOP[DAY]||[]).map(([k,l])=>`<button class="chip" data-th="${k}" aria-pressed="${cur===k}">${esc(l)}<small>${Q.filter(x=>x.th===k).length}</small></button>`).join('')}</div>`}
+function getSc(){try{return JSON.parse(localStorage.getItem('gp-'+DAY+'-scores')||'{}')||{}}catch(e){return {}}}
+function chips(){if(S.mode==='err')return '';const cur=S.mode==='topic'?S.th:'',sc=getSc(),ok=k=>sc[k]===100?' done':'';
+  return `<div class="chips" role="tablist"><button class="chip${ok('all')}" data-th="" aria-pressed="${cur===''}">Tout<small>${Q.length}</small></button>${(TOP[DAY]||[]).map(([k,l])=>`<button class="chip${ok(k)}" data-th="${k}" aria-pressed="${cur===k}">${esc(l)}<small>${Q.filter(x=>x.th===k).length}</small></button>`).join('')}</div>`}
 function draw(){
   document.body.classList.remove('answered','multiq');
   const box=document.getElementById('quiz');
@@ -1042,7 +1045,8 @@ function answer(k){
   finish(x,o.ok,h);
 }
 function end(){
-  const n=S.queue.length,p=Math.round(S.score/n*100),ne=nErr(),C=2*Math.PI*62;
+  const n=S.queue.length,p=Math.round(S.score/n*100);if(S.mode!=='err'){const sc=getSc();sc[S.mode==='topic'?S.th:'all']=p;try{localStorage.setItem('gp-'+DAY+'-scores',JSON.stringify(sc))}catch(e){}}
+  const _u=0,ne=nErr(),C=2*Math.PI*62;
   const msg=p===100?'Parfait, c\'est maîtrisé.':p>=80?'Très bien, encore un petit effort.':p>=50?'Pas mal. Revois tes erreurs.':'Relis la fiche, puis revois tes erreurs.';
   document.getElementById('quiz').innerHTML=`<div class="card res">
   <svg class="ring" viewBox="0 0 150 150" role="img" aria-label="${p} %"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="${p>=80?'var(--ok)':p>=50?'var(--acc)':'var(--ko)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="83" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="30" font-weight="700" fill="var(--ink)">${p} %</text></svg>
